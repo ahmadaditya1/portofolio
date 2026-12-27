@@ -20,15 +20,17 @@
             theme: {
                 extend: {
                     colors: {
-                        ink: '#111111',
+                        ink: '#10233f',
                         canvas: '#ffffff',
-                        'soft-cloud': '#f5f5f5',
-                        charcoal: '#39393b',
+                        'soft-cloud': '#f5edd8',
+                        cream: '#fbf7ec',
+                        brick: '#a9473c',
+                        charcoal: '#33415a',
                         ash: '#4b4b4d',
-                        mute: '#707072',
+                        mute: '#5f6b80',
                         stone: '#9e9ea0',
-                        hairline: '#cacacb',
-                        'hairline-soft': '#e5e5e5',
+                        hairline: '#cdd3dc',
+                        'hairline-soft': '#e8e2d2',
                         sale: '#d30005',
                         'sale-deep': '#780700',
                         success: '#007d48',
@@ -107,47 +109,28 @@
     </header>
     <main>
         <!-- beranda -->
-        <section id="beranda" class="relative min-h-[100vh] bg-ink flex items-center justify-center">
-            <!-- bottom gradient -->
-            <div class="absolute bottom-0 left-0 w-full h-[250px] bg-gradient-to-t from-ink to-transparent z-[1] pointer-events-none"></div>
+        <section id="beranda" class="hero-cover">
+            <div class="hero-cover__backdrop">
+                <img src="img/cover-awan.svg" alt="" class="hero-cover__scene hero-cover__clouds">
+                <img src="img/cover-uns.svg" alt="" class="hero-cover__scene">
+            </div>
+            <div class="hero-cover__shade"></div>
 
-            <!-- content layer -->
-            <div class="relative z-[2] w-full max-w-[1440px] mx-auto px-6">
-                <div class="w-full">
-                    <h1 id="hero-title" class="font-hero font-black leading-[0.88] tracking-[-0.04em] text-[#faf9f5] select-none cursor-pointer overflow-visible" style="font-size:clamp(44px,8.8vw,136px)" aria-label="ahmad aditya Nugraha" title="Klik untuk putar ulang animasi">
-                        <!-- baris 1: ahmad aditya -->
-                        <div class="hero-line flex items-baseline whitespace-nowrap">
-                            <span id="word-ahmad" class="inline-flex">
-                                <span class="hero-char" data-char="a">a</span>
-                                <span class="hero-char" data-char="h">h</span>
-                                <span class="hero-char" data-char="m">m</span>
-                                <span class="hero-char" data-char="a">a</span>
-                                <span class="hero-char" data-char="d">d</span>
-                            </span>
-                            <span class="hero-space inline-block w-[0.26em]">&nbsp;</span>
-                            <span id="word-aditya" class="inline-flex">
-                                <span class="hero-char" data-char="a">a</span>
-                                <span class="hero-char" data-char="d">d</span>
-                                <span class="hero-char" data-char="i">i</span>
-                                <span class="hero-char" data-char="t">t</span>
-                                <span class="hero-char" data-char="y">y</span>
-                                <span class="hero-char" data-char="a">a</span>
-                            </span>
-                        </div>
-                        <!-- baris 2: Nugraha, posisi dinamis persis setelah akhir kata aditya -->
-                        <div id="nugraha-line" class="hero-line flex items-baseline whitespace-nowrap mt-1 sm:mt-2 transition-[padding] duration-150">
-                            <span id="word-nugraha" class="inline-flex">
-                                <span class="hero-char" data-char="N">N</span>
-                                <span class="hero-char" data-char="u">u</span>
-                                <span class="hero-char" data-char="g">g</span>
-                                <span class="hero-char" data-char="r">r</span>
-                                <span class="hero-char" data-char="a">a</span>
-                                <span class="hero-char" data-char="h">h</span>
-                                <span class="hero-char" data-char="a">a</span>
-                            </span>
-                        </div>
-                    </h1>
+            <div class="hero-cover__inner">
+                <div class="hero-cover__text">
+                    <p class="hero-cover__label">Portofolio</p>
+                    <h1 class="hero-cover__name font-hero">Ahmad Aditya Nugraha</h1>
+                    <p class="hero-cover__role">
+                        <span>Mahasiswa Informatika Semester 5</span>
+                        <span class="hero-cover__sep" aria-hidden="true">|</span>
+                        <span>Founder Portapic</span>
+                    </p>
                 </div>
+                <img src="img/aditya-cutout.webp" width="663" height="1005" alt="Foto Ahmad Aditya Nugraha" class="hero-cover__photo">
+            </div>
+            <div class="cloud-bank" aria-hidden="true">
+                <img src="img/awan-tengah.svg" alt="" data-depth="2">
+                <img src="img/awan-depan.svg" alt="" data-depth="1">
             </div>
         </section>
 
@@ -168,7 +151,7 @@
                         </p>
 
                         <div class="mt-[30px] pt-6 border-t border-hairline">
-                            <h3 class="font-body text-base font-semibold text-ink mb-6 flex items-center gap-2"><i class="fa-solid fa-trophy text-electric"></i> Penghargaan Utama</h3>
+                            <h3 class="font-body text-base font-semibold text-ink mb-6 flex items-center gap-2"><i class="fa-solid fa-trophy text-brick"></i> Penghargaan Utama</h3>
                             <div class="relative pl-6 border-l-2 border-hairline flex flex-col gap-6">
                                 <div class="relative">
                                     <div class="absolute left-[-33px] top-1 w-4 h-4 rounded-full bg-canvas border-3 border-electric"></div>
@@ -190,20 +173,20 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 fade-in-up" data-delay="200">
-                        <div class="bg-soft-cloud py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
+                    <div class="grid grid-cols-2 gap-3 fade-in-up" data-delay="200">
+                        <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
                             <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="3" data-suffix="+">0</span>
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Tahun Pengalaman</span>
                         </div>
-                        <div class="bg-soft-cloud py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
+                        <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
                             <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="12" data-suffix="+">0</span>
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Proyek Selesai</span>
                         </div>
-                        <div class="bg-soft-cloud py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
+                        <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
                             <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="2" data-suffix="×">0</span>
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Pemenang FLS2N</span>
                         </div>
-                        <div class="bg-soft-cloud py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
+                        <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
                             <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="100" data-suffix="%">0</span>
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Semangat</span>
                         </div>
@@ -213,7 +196,7 @@
         </section>
 
         <!-- pengalaman -->
-        <section id="pengalaman" class="py-24 max-md:py-16 bg-soft-cloud/30 border-t border-hairline-soft">
+        <section id="pengalaman" class="py-24 max-md:py-16 bg-cream">
             <div class="w-full max-w-[1440px] mx-auto px-6">
                 <div class="mb-14 fade-in-up">
                     <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-2">Pengalaman</h2>
@@ -249,6 +232,17 @@
                                 </div>
                             </div>
 
+                            <!-- Marketing — TEDxUNS -->
+                            <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="mb-3">
+                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-soft-cloud text-ink border border-hairline-soft">Organisasi</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-ink leading-snug mb-1.5 font-body">Marketing</h3>
+                                    <p class="text-xs sm:text-sm font-medium text-mute mb-4">TEDxUNS • Okt 2026 – Sekarang</p>
+                                </div>
+                            </div>
+
                             <!-- Menteri Bisnis dan Kemitraan — BEM FATISDA UNS -->
                             <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
                                 <div>
@@ -258,7 +252,7 @@
                                     <h3 class="text-lg font-bold text-ink leading-snug mb-1.5 font-body">Menteri Bisnis dan Kemitraan</h3>
                                     <p class="text-xs sm:text-sm font-medium text-mute mb-4">BEM FATISDA UNS • Feb – Des 2026</p>
                                     <p class="flex items-start gap-2 mb-4 text-xs sm:text-sm font-semibold text-ink">
-                                        <i class="fa-solid fa-trophy text-electric mt-0.5" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-trophy text-brick mt-0.5" aria-hidden="true"></i>
                                         <span>Staff Of The Month Triwulan II</span>
                                     </p>
                                     <ul class="space-y-2 text-xs sm:text-sm text-charcoal leading-relaxed">
@@ -269,31 +263,6 @@
                                         <li class="flex items-start gap-2">
                                             <span class="text-electric font-bold text-base leading-none mt-0.5">•</span>
                                             <span>Menginisiasi program kerja penjualan baru serta mengawal eksekusi program intensif setiap bulan.</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- External Affair — P!ngfest 2026 -->
-                            <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
-                                <div>
-                                    <div class="mb-3">
-                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-soft-cloud text-ink border border-hairline-soft">Organisasi</span>
-                                    </div>
-                                    <h3 class="text-lg font-bold text-ink leading-snug mb-1.5 font-body">External Affair</h3>
-                                    <p class="text-xs sm:text-sm font-medium text-mute mb-4">P!ngfest 2026 • Mei – Nov 2026</p>
-                                    <p class="flex items-start gap-2 mb-4 text-xs sm:text-sm font-semibold text-ink">
-                                        <i class="fa-solid fa-trophy text-electric mt-0.5" aria-hidden="true"></i>
-                                        <span>Best staff of P!ngfest 2026</span>
-                                    </p>
-                                    <ul class="space-y-2 text-xs sm:text-sm text-charcoal leading-relaxed">
-                                        <li class="flex items-start gap-2">
-                                            <span class="text-electric font-bold text-base leading-none mt-0.5">•</span>
-                                            <span>Merancang strategi dan content planning publikasi acara secara terintegrasi.</span>
-                                        </li>
-                                        <li class="flex items-start gap-2">
-                                            <span class="text-electric font-bold text-base leading-none mt-0.5">•</span>
-                                            <span>Mengembangkan konsep serta rincian program Goes to School dan memimpin kampanye promosi lintas lokasi.</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -341,6 +310,31 @@
                                 </div>
                             </div>
 
+                            <!-- External Affair — P!ngfest 2026 -->
+                            <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="mb-3">
+                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-soft-cloud text-ink border border-hairline-soft">Organisasi</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-ink leading-snug mb-1.5 font-body">External Affair</h3>
+                                    <p class="text-xs sm:text-sm font-medium text-mute mb-4">P!ngfest 2026 • Mei – Nov 2026</p>
+                                    <p class="flex items-start gap-2 mb-4 text-xs sm:text-sm font-semibold text-ink">
+                                        <i class="fa-solid fa-trophy text-brick mt-0.5" aria-hidden="true"></i>
+                                        <span>Best staff of P!ngfest 2026</span>
+                                    </p>
+                                    <ul class="space-y-2 text-xs sm:text-sm text-charcoal leading-relaxed">
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-electric font-bold text-base leading-none mt-0.5">•</span>
+                                            <span>Merancang strategi dan content planning publikasi acara secara terintegrasi.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-electric font-bold text-base leading-none mt-0.5">•</span>
+                                            <span>Mengembangkan konsep serta rincian program Goes to School dan memimpin kampanye promosi lintas lokasi.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
                             <!-- UI/UX Intern — tikethub.id -->
                             <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
                                 <div>
@@ -355,17 +349,6 @@
                                             <span>Mengerjakan perancangan ulang UI/UX situs tikethub.id, dengan fokus pada tata letak halaman, hierarki informasi, dan navigasi agar situs lebih mudah dipahami dan digunakan.</span>
                                         </li>
                                     </ul>
-                                </div>
-                            </div>
-
-                            <!-- Marketing — TEDxUNS -->
-                            <div class="bg-canvas border border-hairline-soft rounded-2xl p-6 hover:border-electric/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
-                                <div>
-                                    <div class="mb-3">
-                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-soft-cloud text-ink border border-hairline-soft">Organisasi</span>
-                                    </div>
-                                    <h3 class="text-lg font-bold text-ink leading-snug mb-1.5 font-body">Marketing</h3>
-                                    <p class="text-xs sm:text-sm font-medium text-mute mb-4">TEDxUNS • Okt 2026 – Sekarang</p>
                                 </div>
                             </div>
                         </div>
@@ -468,184 +451,306 @@
             </div>
         </section>
 
-        <!-- portofolio (horizontal scroll on vertical scroll) -->
-        <section id="portofolio" class="relative h-[260vh]">
-            <div class="sticky top-[60px] h-fit max-h-[calc(100vh-60px)] flex flex-col justify-start overflow-hidden pt-4 pb-2" id="portfolio-sticky">
-                <div class="w-full max-w-[1440px] mx-auto px-6 mb-4">
-                    <div class="flex justify-between items-end gap-4 flex-wrap">
-                        <div>
-                            <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-1">Portofolio</h2>
-                            <p class="text-sm text-mute">Scroll ke bawah untuk menggeser karya &rarr;</p>
+        <!-- proyek software -->
+        <section id="portofolio" class="pt-16 pb-12">
+            <div class="w-full max-w-[1440px] mx-auto px-6">
+                <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-8">Proyek Software</h2>
+                <div class="project-folders">
+                    <!-- Porta Pic -->
+                    <article class="project-folder" style="--folder:#fce2a6">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#fce2a6" data-project="portapic" aria-label="Lihat proyek Porta Pic">
+                                <img src="img/proyek/portapic/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Landing page jasa photobooth</span>
+                            <h3 class="font-display">Porta Pic</h3>
+                            <p>Landing page jasa photobooth dengan katalog paket, galeri foto, kalkulator bagi hasil untuk calon mitra, dan pemesanan langsung lewat WhatsApp.</p>
+                            <button type="button" class="project-folder__open" data-project="portapic">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
                         </div>
-                        <div class="flex gap-2 flex-wrap">
-                            <button class="filter-chip active bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="all" id="filter-semua">Semua</button>
-                            <button class="filter-chip bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="film" id="filter-film">Film & Video</button>
-                            <button class="filter-chip bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="design" id="filter-desain">Desain Grafis</button>
+                        <!-- isi lengkap di tampilan proyek -->
+                        <template data-title="Porta Pic: Landing Page Jasa Photobooth">
+                            <p class="project-view__meta">Web Developer · Proyek tim · Okt 2026 – sekarang</p>
+                            <p class="project-view__tech">HTML, CSS, JavaScript, Git, Vercel, Google Analytics 4</p>
+                            <a class="project-view__link" href="https://www.portapic.id" target="_blank" rel="noopener">portapic.id <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan landing page responsif dengan HTML, CSS, dan JavaScript murni tanpa framework, mencakup katalog paket B2C/B2B, galeri foto, dan kalkulator estimasi bagi hasil untuk calon mitra.</li>
+                                <li>Membangun alur booking melalui deep link WhatsApp yang otomatis menyertakan detail paket pilihan pengunjung, sehingga pemesanan dapat dilakukan tanpa backend.</li>
+                                <li>Membuat komponen interaktif seperti papan foto dengan animasi tempel dan diagram alur kerja sama berbasis scroll, dengan dukungan <code>prefers-reduced-motion</code> untuk aksesibilitas.</li>
+                                <li>Menerapkan technical SEO (structured data JSON-LD, canonical URL, sitemap, Open Graph) serta event tracking GA4 untuk mengukur klik WhatsApp, penggunaan kalkulator, dan interaksi FAQ.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- Lungsurin -->
+                    <article class="project-folder" style="--folder:#f9d9c6">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#f9d9c6" data-project="lungsurin" aria-label="Lihat proyek Lungsurin">
+                                <img src="img/proyek/lungsurin/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Marketplace barang preloved</span>
+                            <h3 class="font-display">Lungsurin</h3>
+                            <p>Tempat jual beli barang bekas layak pakai untuk mahasiswa UNS, dengan chat, tawar harga, dan transaksi COD di area kampus.</p>
+                            <button type="button" class="project-folder__open" data-project="lungsurin">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
                         </div>
+                        <template data-title="Lungsurin: Marketplace Barang Preloved Mahasiswa UNS">
+                            <p class="project-view__meta">Full-Stack Developer · Proyek tim · Okt–Des 2026</p>
+                            <p class="project-view__tech">Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Cloudflare R2, Cloudflare Workers, Vitest, Playwright, Git</p>
+                            <a class="project-view__link" href="https://lungsurin.store" target="_blank" rel="noopener">lungsurin.store <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
+                            <p class="project-view__desc">Marketplace untuk jual beli barang bekas layak pakai di lingkungan Universitas Sebelas Maret. Proyek ini dikerjakan secara tim dengan lingkup terbatas pada pembuatan platform. Transaksi berlangsung langsung antara penjual dan pembeli lewat COD.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan alur jual beli dari antarmuka sampai API, mencakup form jual barang, detail produk, wishlist, pesanan COD, ulasan penjual, dan dashboard admin untuk moderasi barang, pengguna, dan laporan.</li>
+                                <li>Membangun chat realtime dengan Supabase Realtime yang dilengkapi fitur tawar harga, serta notifikasi untuk pesan, tawaran, dan penurunan harga barang di wishlist.</li>
+                                <li>Menerapkan akses bertingkat untuk tamu, akun biasa, dan akun UNS. Hanya pemilik email UNS terverifikasi yang dapat menjual, dan aturan ini dijaga dengan Row Level Security di database.</li>
+                                <li>Memperkuat keamanan berdasarkan hasil audit, antara lain menutup akses publik ke data pribadi pengguna, mengunci perubahan status pesanan di database, dan memasang rate limit pada API.</li>
+                                <li>Mengoptimalkan performa lewat cache endpoint publik, index query katalog, lazy loading, dan pengecilan foto di browser sebelum diunggah ke Cloudflare R2.</li>
+                                <li>Menulis unit, integration, dan end-to-end test dengan Vitest dan Playwright, serta menyiapkan konfigurasi deployment ke Cloudflare Workers.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- TiketHub -->
+                    <article class="project-folder" style="--folder:#dcebf5">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#dcebf5" data-project="tikethub" aria-label="Lihat proyek TiketHub">
+                                <img src="img/proyek/tikethub/01-beranda.webp" width="1100" height="789" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Perancangan ulang UI/UX</span>
+                            <h3 class="font-display">TiketHub</h3>
+                            <p>Perancangan ulang situs tiket acara, dari pencarian event dan detail acara sampai pemilihan tiket, pembayaran QRIS, dan e-ticket.</p>
+                            <button type="button" class="project-folder__open" data-project="tikethub">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="TiketHub: Platform Penjualan Tiket dan Manajemen Event">
+                            <p class="project-view__meta">Front-End Developer (Implementasi UI/UX) · Agu–Sep 2026</p>
+                            <p class="project-view__tech">Figma, Laravel 12 (Blade), Bootstrap 5, CSS, JavaScript/jQuery, Swiper</p>
+                            <a class="project-view__link" href="https://github.com/ahmadaditya1/Tikethub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            <p class="project-view__desc">TiketHub adalah platform tiket yang mempertemukan pembeli dengan penyelenggara event. Dalam proyek tim ini, saya berfokus menerapkan desain ulang antarmuka dari Figma ke halaman publik, autentikasi, dan dasbor admin.</p>
+                            <ul class="project-view__points">
+                                <li>Menerjemahkan desain Figma menjadi antarmuka web pada beranda, pencarian event, detail event, biaya, tentang kami, hubungi kami, serta halaman masuk dan daftar.</li>
+                                <li>Menerapkan warna, tombol, kartu, navigasi, dan footer yang seragam melalui variabel CSS agar tampilan antarhalaman konsisten.</li>
+                                <li>Merancang ulang alur pencarian event dengan 8 kategori, filter lokasi dan tanggal, pengurutan, serta tampilan khusus saat hasil tidak ditemukan.</li>
+                                <li>Menata ulang halaman detail event menjadi dua kolom dengan ringkasan pembelian yang tetap terlihat saat digulir, navigasi tab, FAQ, dan tombol berbagi.</li>
+                                <li>Membuat simulasi pendapatan interaktif pada halaman biaya dan menyederhanakan formulir pendaftaran menjadi tiga isian utama: nama, email atau nomor telepon, dan kata sandi.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- SCVI Analyzer -->
+                    <article class="project-folder" style="--folder:#e1e8f7">
+                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#e1e8f7" data-project="scvi-analyzer" aria-label="Lihat proyek SCVI Analyzer">
+                                <img src="img/proyek/scvi-analyzer/05-ringkasan-hasil.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Analisis data hidrologi</span>
+                            <h3 class="font-display">SCVI Analyzer</h3>
+                            <p>Alat analisis kerentanan iklim mata air. Data hidrologi dan curah hujan diolah menjadi indeks SCVI, uji tren Mann-Kendall, dan tabel hasil yang bisa diunduh ke Excel.</p>
+                            <button type="button" class="project-folder__open" data-project="scvi-analyzer">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="SCVI Analyzer: Aplikasi Web Analisis Kerentanan Iklim Mata Air">
+                            <p class="project-view__meta">Web Developer · Proyek disertasi S3 Teknik Sipil · Agu 2026 – sekarang</p>
+                            <p class="project-view__tech">JavaScript (ES Modules), Vite, Chart.js, SheetJS, HTML, CSS, Git, Vercel</p>
+                            <p class="project-view__desc">Aplikasi web untuk mendukung disertasi mahasiswa S3 Teknik Sipil, digunakan untuk menghitung dan memvisualisasikan Spring Climate Vulnerability Index (SCVI), yaitu indeks kerentanan mata air terhadap perubahan iklim, dari data debit, curah hujan, dan suhu.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan aplikasi dari versi awal berbasis JavaScript murni dan memigrasikannya ke Vite dengan arsitektur ES Modules, sehingga modul perhitungan, grafik, impor data, dan ekspor terpisah dan lebih mudah dirawat.</li>
+                                <li>Mengembangkan dan memperbaiki modul perhitungan hidrologi di sisi klien, termasuk koreksi rumus SPI-6 dan arah komponen Exposure, tiga pilihan metode SCVI, uji robustness, serta laporan kualitas data.</li>
+                                <li>Merancang ulang antarmuka menjadi alur tiga langkah (konfigurasi, unggah data, hasil) dengan grafik interaktif, riwayat analisis, tema terang/gelap, empat bahasa, serta ekspor Excel, CSV, dan JSON.</li>
+                                <li>Menjaga kerahasiaan data penelitian dengan memproses file langsung di browser tanpa mengunggahnya ke server, serta membuat pengujian otomatis untuk memeriksa hasil perhitungan dan mencegah kebocoran data.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- Procket -->
+                    <article class="project-folder" style="--folder:#dcebe5">
+                        <span class="project-folder__tab project-kind">Aplikasi Mobile</span>
+                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#dcebe5" data-project="procket" aria-label="Lihat proyek Procket">
+                                <img src="img/proyek/procket/01-pembuka.webp" width="480" height="1070" alt="" loading="lazy">
+                                <img src="img/proyek/procket/03-beranda.webp" width="480" height="1070" alt="" loading="lazy">
+                                <img src="img/proyek/procket/08-target.webp" width="480" height="1070" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Proyek IMK</span>
+                            <h3 class="font-display">Procket</h3>
+                            <p>Aplikasi untuk memantau saham, emas, dan crypto di satu tempat, lengkap dengan watchlist dan target keuangan.</p>
+                            <button type="button" class="project-folder__open" data-project="procket">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Bahan Ajar -->
+                    <article class="project-folder" style="--folder:#d9f0e3">
+                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
+                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#d9f0e3" data-project="bahan-ajar" aria-label="Lihat proyek Bahan Ajar">
+                                <img src="img/proyek/bahan-ajar/01-pembuka.webp" width="480" height="1116" alt="" loading="lazy">
+                                <img src="img/proyek/bahan-ajar/03-peta-petualangan.webp" width="480" height="1116" alt="" loading="lazy">
+                                <img src="img/proyek/bahan-ajar/guru-03-miskonsepsi.webp" width="480" height="1116" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Jelajah Dapur Daun</span>
+                            <h3 class="font-display">Bahan Ajar</h3>
+                            <p>Media belajar fotosintesis untuk IPA kelas IV. Siswa belajar lewat simulasi dan latihan, sementara guru memantau rekap, miskonsepsi, dan bank soal.</p>
+                            <button type="button" class="project-folder__open" data-project="bahan-ajar">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="Jelajah Dapur Daun: Media Pembelajaran Interaktif Fotosintesis untuk Kelas IV SD">
+                            <p class="project-view__meta">Full-Stack Web Developer · Okt–Nov 2026</p>
+                            <p class="project-view__tech">Next.js 16, TypeScript, Tailwind CSS, Prisma, Supabase PostgreSQL, Vercel</p>
+                            <a class="project-view__link" href="https://github.com/ahmadaditya1/bahanajar" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            <p class="project-view__desc">Website ini dikembangkan untuk penugasan mahasiswa S1 Pendidikan Guru Sekolah Dasar (PGSD) sebagai media pembelajaran fotosintesis bagi siswa kelas IV SD.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan aplikasi web full-stack dengan modul interaktif bertema Koki Daun, aktivitas seret dan lepas, serta beranda yang menampilkan progres belajar siswa.</li>
+                                <li>Membangun alur latihan dan evaluasi dengan pengacakan soal, penilaian otomatis, dan umpan balik setelah kuis selesai.</li>
+                                <li>Mengembangkan dasbor guru untuk mengelola data siswa, bank soal, dan sesi kelas, serta meninjau hasil evaluasi dan miskonsepsi siswa dengan opsi ekspor rekap CSV.</li>
+                                <li>Menerapkan alur masuk siswa berbasis PIN dan menambahkan animasi interaktif Koki Daun pada halaman masuk.</li>
+                            </ul>
+                        </template>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- karya kreatif -->
+        <section id="karya-kreatif" data-nav="portofolio" class="pt-12 pb-24">
+            <div class="w-full max-w-[1440px] mx-auto px-6 mb-8">
+                <div class="flex justify-between items-end gap-4 flex-wrap">
+                    <div>
+                        <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-1">Karya Kreatif</h2>
+                        <p class="text-charcoal text-base mt-2">Klik foto untuk membaca keterangannya.</p>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="filter-chip active bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="all" id="filter-semua">Semua</button>
+                        <button class="filter-chip bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="film" id="filter-film">Film & Video</button>
+                        <button class="filter-chip bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="design" id="filter-desain">Desain Grafis</button>
                     </div>
                 </div>
+            </div>
 
-                <div class="w-full overflow-hidden">
-                    <div class="portfolio-track flex gap-8 px-6 will-change-transform" id="portfolio-track">
-                        <!-- Jemari Usang -->
-                        <div class="portfolio-card product-card shrink-0 w-[85vw] max-w-[720px] bg-canvas border border-hairline p-6 md:p-8" data-category="film">
-                            <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 items-center">
-                                <div class="relative w-full aspect-video bg-soft-cloud overflow-hidden">
-                                    <img src="./img/jemariusang.jpg" alt="Jemari Usang" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-                                    <span class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm text-electric text-xs font-semibold px-3 py-1 border border-electric/30">Film Pendek</span>
-                                </div>
-                                <div class="flex flex-col justify-between h-full py-1">
-                                    <div>
-                                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span class="text-xs font-semibold text-mute uppercase tracking-wider">Film & Video</span>
-                                            <span class="text-xs text-hairline">•</span>
-                                            <span class="text-xs font-semibold text-ink">🏆 Juara 3 FLS2N Jatim 2023</span>
-                                        </div>
-                                        <h3 class="font-display text-2xl md:text-3xl text-ink uppercase mb-3 leading-none">Jemari Usang</h3>
-                                        <p class="text-charcoal text-sm leading-relaxed mb-4">
-                                            Film pendek tentang perjalanan seorang seniman tradisional yang berjuang melestarikan warisan budaya di tengah arus modernisasi.
-                                        </p>
-                                    </div>
-                                    <div class="pt-3 border-t border-hairline-soft flex items-center justify-end">
-                                        <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-electric-dark transition-colors">
-                                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
-                                        </a>
-                                    </div>
-                                </div>
+            <div class="w-full max-w-[1440px] mx-auto px-6">
+                <div class="polaroids">
+                    <!-- Jemari Usang -->
+                    <article class="portfolio-card polaroid" data-category="film">
+                        <div class="polaroid__inner">
+                            <div class="polaroid__front">
+                                <img src="./img/jemariusang.jpg" alt="" loading="lazy">
+                                <h3>Jemari Usang</h3>
+                                <span class="polaroid__note"><i class="fa-solid fa-trophy text-brick mr-1" aria-hidden="true"></i>Juara 3 FLS2N Jatim 2023</span>
+                            </div>
+                            <div class="polaroid__back">
+                                <span class="polaroid__kind">Film Pendek</span>
+                                <p>Film pendek tentang perjalanan seorang seniman tradisional yang berjuang melestarikan warisan budaya di tengah arus modernisasi.</p>
+                            <a class="polaroid__link" href="https://youtu.be/ugjf2Ie7J_M" target="_blank" rel="noopener" aria-label="Tonton Jemari Usang di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
                             </div>
                         </div>
+                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Jemari Usang"></button>
+                    </article>
 
-                        <!-- Warisan -->
-                        <div class="portfolio-card product-card shrink-0 w-[85vw] max-w-[720px] bg-canvas border border-hairline p-6 md:p-8" data-category="film">
-                            <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 items-center">
-                                <div class="relative w-full aspect-video bg-soft-cloud overflow-hidden">
-                                    <img src="./img/warisan.jpg" alt="Warisan" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-                                    <span class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm text-electric text-xs font-semibold px-3 py-1 border border-electric/30">Film Pendek</span>
-                                </div>
-                                <div class="flex flex-col justify-between h-full py-1">
-                                    <div>
-                                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span class="text-xs font-semibold text-mute uppercase tracking-wider">Film & Video</span>
-                                            <span class="text-xs text-hairline">•</span>
-                                            <span class="text-xs font-semibold text-ink">🏆 Juara 2 FLS2N Jatim 2022</span>
-                                        </div>
-                                        <h3 class="font-display text-2xl md:text-3xl text-ink uppercase mb-3 leading-none">Warisan</h3>
-                                        <p class="text-charcoal text-sm leading-relaxed mb-4">
-                                            Kisah keluarga tentang tradisi yang diwariskan turun-temurun dan tantangan generasi muda untuk menjaga amanah tersebut.
-                                        </p>
-                                    </div>
-                                    <div class="pt-3 border-t border-hairline-soft flex items-center justify-end">
-                                        <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-electric-dark transition-colors">
-                                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                    <!-- Warisan -->
+                    <article class="portfolio-card polaroid" data-category="film">
+                        <div class="polaroid__inner">
+                            <div class="polaroid__front">
+                                <img src="./img/warisan.jpg" alt="" loading="lazy">
+                                <h3>Warisan</h3>
+                                <span class="polaroid__note"><i class="fa-solid fa-trophy text-brick mr-1" aria-hidden="true"></i>Juara 2 FLS2N Jatim 2022</span>
+                            </div>
+                            <div class="polaroid__back">
+                                <span class="polaroid__kind">Film Pendek</span>
+                                <p>Kisah keluarga tentang tradisi yang diwariskan turun-temurun dan tantangan generasi muda untuk menjaga amanah tersebut.</p>
+                            <a class="polaroid__link" href="https://youtu.be/XZuUHl8WnVE" target="_blank" rel="noopener" aria-label="Tonton Warisan di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
                             </div>
                         </div>
+                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Warisan"></button>
+                    </article>
 
-                        <!-- Aftermovie Event -->
-                        <div class="portfolio-card product-card shrink-0 w-[85vw] max-w-[720px] bg-canvas border border-hairline p-6 md:p-8" data-category="film">
-                            <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 items-center">
-                                <div class="relative w-full aspect-video bg-soft-cloud overflow-hidden">
-                                    <img src="./img/aftermovie.jpg" alt="Aftermovie Event" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-                                    <span class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm text-electric text-xs font-semibold px-3 py-1 border border-electric/30">Videografi</span>
-                                </div>
-                                <div class="flex flex-col justify-between h-full py-1">
-                                    <div>
-                                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span class="text-xs font-semibold text-mute uppercase tracking-wider">Film & Video</span>
-                                            <span class="text-xs text-hairline">•</span>
-                                            <span class="text-xs font-semibold text-ink">🎥 Produksi Aftermovie</span>
-                                        </div>
-                                        <h3 class="font-display text-2xl md:text-3xl text-ink uppercase mb-3 leading-none">Aftermovie Event</h3>
-                                        <p class="text-charcoal text-base leading-relaxed mb-4">
-                                            Dokumentasi visual berbagai event kampus dan komunitas yang dikemas dalam bentuk aftermovie yang dinamis dan emosional.
-                                        </p>
-                                    </div>
-                                    <div class="pt-3 border-t border-hairline-soft flex items-center justify-end">
-                                        <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-electric-dark transition-colors">
-                                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                    <!-- Aftermovie Event -->
+                    <article class="portfolio-card polaroid" data-category="film">
+                        <div class="polaroid__inner">
+                            <div class="polaroid__front">
+                                <img src="./img/aftermovie.jpg" alt="" loading="lazy">
+                                <h3>Aftermovie Event</h3>
+                                <span class="polaroid__note"><i class="fa-solid fa-video text-brick mr-1" aria-hidden="true"></i>Produksi Aftermovie</span>
+                            </div>
+                            <div class="polaroid__back">
+                                <span class="polaroid__kind">Videografi</span>
+                                <p>Dokumentasi visual berbagai event kampus dan komunitas yang dikemas dalam bentuk aftermovie yang dinamis dan emosional.</p>
                             </div>
                         </div>
+                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Aftermovie Event"></button>
+                    </article>
 
-                        <!-- PKKMB 2025 Animation -->
-                        <div class="portfolio-card product-card shrink-0 w-[85vw] max-w-[720px] bg-canvas border border-hairline p-6 md:p-8" data-category="design">
-                            <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 items-center">
-                                <div class="relative w-full aspect-video bg-soft-cloud overflow-hidden">
-                                    <img src="./img/gif.jpg" alt="PKKMB 2025 Animation" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-                                    <span class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm text-electric text-xs font-semibold px-3 py-1 border border-electric/30">Grafis Bergerak</span>
-                                </div>
-                                <div class="flex flex-col justify-between h-full py-1">
-                                    <div>
-                                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span class="text-xs font-semibold text-mute uppercase tracking-wider">Desain Grafis</span>
-                                            <span class="text-xs text-hairline">•</span>
-                                            <span class="text-xs font-semibold text-ink">⚡ Aset Media Resmi</span>
-                                        </div>
-                                        <h3 class="font-display text-2xl md:text-3xl text-ink uppercase mb-3 leading-none">PKKMB 2025 Animation</h3>
-                                        <p class="text-charcoal text-base leading-relaxed mb-4">
-                                            Animasi grafis untuk media resmi PKKMB 2025, menggabungkan motion graphics dengan visual storytelling.
-                                        </p>
-                                    </div>
-                                    <div class="pt-3 border-t border-hairline-soft flex items-center justify-end">
-                                        <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-electric-dark transition-colors">
-                                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                    <!-- PKKMB 2025 Animation -->
+                    <article class="portfolio-card polaroid" data-category="design">
+                        <div class="polaroid__inner">
+                            <div class="polaroid__front">
+                                <img src="./img/gif.jpg" alt="" loading="lazy">
+                                <h3>PKKMB 2025 Animation</h3>
+                                <span class="polaroid__note"><i class="fa-solid fa-film text-brick mr-1" aria-hidden="true"></i>Aset Media Resmi</span>
+                            </div>
+                            <div class="polaroid__back">
+                                <span class="polaroid__kind">Grafis Bergerak</span>
+                                <p>Animasi grafis untuk media resmi PKKMB 2025, menggabungkan motion graphics dengan visual storytelling.</p>
                             </div>
                         </div>
+                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto PKKMB 2025 Animation"></button>
+                    </article>
 
-                        <!-- STUDEX Branding -->
-                        <div class="portfolio-card product-card shrink-0 w-[85vw] max-w-[720px] bg-canvas border border-hairline p-6 md:p-8" data-category="design">
-                            <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 items-center">
-                                <div class="relative w-full aspect-video bg-soft-cloud overflow-hidden">
-                                    <img src="./img/stud1.jpg" alt="STUDEX Branding" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-                                    <span class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm text-electric text-xs font-semibold px-3 py-1 border border-electric/30">Desain Grafis</span>
-                                </div>
-                                <div class="flex flex-col justify-between h-full py-1">
-                                    <div>
-                                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                            <span class="text-xs font-semibold text-mute uppercase tracking-wider">Desain Grafis</span>
-                                            <span class="text-xs text-hairline">•</span>
-                                            <span class="text-xs font-semibold text-ink">✨ Branding Visual</span>
-                                        </div>
-                                        <h3 class="font-display text-2xl md:text-3xl text-ink uppercase mb-3 leading-none">STUDEX Branding</h3>
-                                        <p class="text-charcoal text-base leading-relaxed mb-4">
-                                            Proyek branding visual untuk STUDEX, menciptakan identitas visual yang kuat dan memorable.
-                                        </p>
-                                    </div>
-                                    <div class="pt-3 border-t border-hairline-soft flex items-center justify-end">
-                                        <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-electric-dark transition-colors">
-                                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                    <!-- STUDEX Branding -->
+                    <article class="portfolio-card polaroid" data-category="design">
+                        <div class="polaroid__inner">
+                            <div class="polaroid__front">
+                                <img src="./img/stud1.jpg" alt="" loading="lazy">
+                                <h3>STUDEX Branding</h3>
+                                <span class="polaroid__note"><i class="fa-solid fa-palette text-brick mr-1" aria-hidden="true"></i>Branding Visual</span>
+                            </div>
+                            <div class="polaroid__back">
+                                <span class="polaroid__kind">Desain Grafis</span>
+                                <p>Proyek branding visual untuk STUDEX, menciptakan identitas visual yang kuat dan memorable.</p>
                             </div>
                         </div>
-                    </div>
+                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto STUDEX Branding"></button>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- kontak -->
-        <section id="kontak" class="pt-6 pb-20 sm:pt-10 sm:pb-24 max-md:pt-4 max-md:pb-16 -mt-4 sm:-mt-8 relative z-10">
-            <div class="w-full max-w-[1440px] mx-auto px-6">
+        <section id="kontak" class="contact-night">
+            <img src="img/cover-uns-malam.svg" alt="" class="contact-night__scene" loading="lazy">
+            <div class="contact-night__shade"></div>
+            <img src="img/bulan.svg" alt="" class="contact-night__moon">
+            <div class="cloud-bank cloud-bank--top" aria-hidden="true">
+                <img src="img/awan-tengah.svg" alt="" data-depth="2">
+                <img src="img/awan-depan.svg" alt="" data-depth="1">
+            </div>
+            <div class="ground" aria-hidden="true">
+                <img src="img/semak-belakang.svg" alt="" data-depth="3">
+                <img src="img/semak-depan.svg" alt="" data-depth="2">
+                <img src="img/tanah.svg" alt="" data-depth="1">
+            </div>
+            <div class="relative w-full max-w-[1440px] mx-auto px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
                     
                     <div class="fade-in-up">
                         <div class="mb-8">
-                            <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-2">Kontak</h2>
-                            <p class="text-base text-mute max-w-[600px] leading-normal">Tertarik untuk berkolaborasi atau ingin mendiskusikan sebuah proyek? Hubungi saya kapan saja.</p>
+                            <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-white mb-2">Kontak</h2>
+                            <p class="text-base text-white/85 max-w-[600px] leading-normal">Tertarik untuk berkolaborasi atau ingin mendiskusikan sebuah proyek? Hubungi saya kapan saja.</p>
                         </div>
                         <div class="flex gap-3 flex-wrap">
                             <button type="button" id="btn-hire-me" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-medium leading-normal cursor-pointer transition-all duration-350 ease-smooth bg-electric text-white hover:bg-electric-dark hover:scale-[1.02] active:scale-[0.97] active:opacity-90 shadow-lg shadow-electric/25">
                                 <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
                             </button>
-                            <a href="https://www.instagram.com/ahmdaadit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-medium leading-normal cursor-pointer transition-all duration-350 ease-smooth border border-ink text-ink hover:bg-ink hover:text-canvas hover:scale-[1.02] active:scale-[0.97] active:opacity-80">
+                            <a href="https://www.instagram.com/ahmdaadit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-medium leading-normal cursor-pointer transition-all duration-350 ease-smooth border border-white/70 text-white hover:bg-white hover:text-ink hover:scale-[1.02] active:scale-[0.97] active:opacity-80">
                                 <i class="fa-brands fa-instagram"></i> Instagram
                             </a>
                         </div>
@@ -672,8 +777,8 @@
                             </div>
 
                         </div>
-                        <p class="text-xs text-mute/80 mt-3 flex items-center gap-1.5 select-none pointer-events-none">
-                            <i class="fa-solid fa-arrow-pointer text-electric text-[11px]"></i> Klik foto untuk menukar posisi
+                        <p class="text-xs text-white bg-ink/80 rounded-full px-3 py-1.5 mt-4 flex items-center gap-1.5 select-none pointer-events-none">
+                            <i class="fa-solid fa-arrow-pointer text-[11px]"></i> Klik foto untuk menukar posisi
                         </p>
                     </div>
 
@@ -770,8 +875,26 @@
     <!-- toast notification -->
     <div class="toast-container" id="toast-container"></div>
 
+    <!-- tampilan proyek: geser ke samping untuk proyek lain, ke bawah untuk detail -->
+    <dialog id="project-view" class="project-view" aria-labelledby="project-title">
+        <div class="project-view__bar">
+            <button type="button" class="project-view__btn" id="project-close" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <span class="project-view__count" id="project-count"></span>
+            <div class="flex gap-2">
+                <button type="button" class="project-view__btn" id="project-prev" aria-label="Proyek sebelumnya"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="project-view__btn" id="project-next" aria-label="Proyek berikutnya"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <div class="project-view__scroll" id="project-scroll" tabindex="-1">
+            <div class="project-view__track" id="project-track"></div>
+            <button type="button" class="project-view__more" id="project-more">Detail proyek <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i></button>
+            <article class="project-view__detail" id="project-detail"></article>
+        </div>
+    </dialog>
+
     <!-- GSAP Animation Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
