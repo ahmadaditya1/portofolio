@@ -2,16 +2,17 @@ $(document).ready(function () {
 
     // ===== NAVBAR SCROLL EFFECT (HERO DARK vs SCROLLED LIGHT) =====
     const nav = document.getElementById('primary-nav');
-    const heroSection = document.getElementById('beranda');
     const mobileBox = document.getElementById('mobile-menu-box');
+    const navOuter = document.getElementById('nav-outer');
+    const nightClouds = document.querySelector('.cloud-bank--top img[data-depth="2"]');
 
     function updateNavStyle() {
         if (!nav) return;
-        const navHeight = nav.offsetHeight || 60;
-        const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 0;
-
-        // Jika bagian bawah hero masih di bawah navbar (masih di area hero)
-        if (heroBottom > navHeight + 40) {
+        // transparan di puncak halaman, dan di Kontak setelah awannya lewat di atas navbar
+        const clouds = nightClouds.getBoundingClientRect();
+        const overNight = clouds.bottom - clouds.height * 0.12 <= nav.getBoundingClientRect().top + 8;
+        navOuter.classList.toggle('is-night', overNight);
+        if (window.scrollY < 120 || overNight) {
             nav.classList.add('nav-dark');
             nav.classList.remove('nav-light');
             if (mobileBox) {
@@ -19,7 +20,6 @@ $(document).ready(function () {
                 mobileBox.classList.remove('box-light');
             }
         } else {
-            // Sudah lewat hero (berada di background putih)
             nav.classList.add('nav-light');
             nav.classList.remove('nav-dark');
             if (mobileBox) {
@@ -85,7 +85,7 @@ $(document).ready(function () {
         $("section").each(function () {
             let top = $(this).offset().top - 120;
             let bottom = top + $(this).outerHeight();
-            let id = $(this).attr("id");
+            let id = $(this).data("nav") || $(this).attr("id");
 
             if (scrollPos >= top && scrollPos < bottom) {
                 $(".nav-pill").removeClass("active");
@@ -137,9 +137,9 @@ $(document).ready(function () {
         $(this).addClass("active");
 
         if (filterValue === "all") {
-            $(".product-card").show();
+            $(".polaroid").show();
         } else {
-            $(".product-card").each(function () {
+            $(".polaroid").each(function () {
                 if ($(this).attr("data-category") === filterValue) {
                     $(this).show();
                 } else {
@@ -147,40 +147,324 @@ $(document).ready(function () {
                 }
             });
         }
-        updateHorizontalScroll();
     });
 
-    // ===== HORIZONTAL SCROLL PORTOFOLIO =====
-    const portoSection = document.getElementById('portofolio');
-    const portoTrack = document.getElementById('portfolio-track');
-    const portoSticky = document.getElementById('portfolio-sticky');
+    // ===== PARALLAX SCROLL (langit, menembus awan, mendarat di tanah) =====
+    function initScrollScenes() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
 
-    function updateHorizontalScroll() {
-        if (!portoSection || !portoTrack) return;
+        gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+            const isPhone = window.innerWidth < 768;
+            const reach = isPhone ? 0.6 : 1;
+            const depth = (i, el) => Number(el.dataset.depth);
 
-        const navHeight = 60;
-        const rect = portoSection.getBoundingClientRect();
-        const stickyHeight = portoSticky ? portoSticky.offsetHeight : (window.innerHeight - navHeight);
-        const maxScroll = portoSection.offsetHeight - stickyHeight;
-        if (maxScroll <= 0) {
-            portoTrack.style.transform = 'translateX(0px)';
-            return;
-        }
+            // cover: awan naik menutup gedung, nama dan foto tenggelam di baliknya
+            gsap.timeline({
+                defaults: { ease: 'none' },
+                scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: 0.6 }
+            })
+                .to('.hero-cover__backdrop', { y: 160 * reach }, 0)
+                .to('.hero-cover__text', { y: 120 * reach }, 0)
+                .to('.hero-cover__photo', { y: 90 * reach }, 0)
+                .to('#beranda .cloud-bank img', { y: (i, el) => -60 * depth(i, el) * reach }, 0);
 
-        const scrolled = navHeight - rect.top;
-        const progress = Math.max(0, Math.min(1, scrolled / maxScroll));
-        const maxTranslate = portoTrack.scrollWidth - window.innerWidth + 96;
+            // awan melayang ke kiri dan kanan, tiap lapisan beda arah dan kecepatan
+            gsap.utils.toArray('.cloud-bank').forEach((bank) => {
+                const drift = gsap.timeline({
+                    scrollTrigger: { trigger: bank, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' }
+                });
+                bank.querySelectorAll('img').forEach((img) => {
+                    const layer = Number(img.dataset.depth);
+                    const range = [48, -36][layer - 1] * reach;
+                    drift.fromTo(img, { x: -range }, { x: range, duration: 5 + layer * 2, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0);
+                });
+            });
 
-        if (maxTranslate <= 0) {
-            portoTrack.style.transform = 'translateX(0px)';
-        } else {
-            portoTrack.style.transform = `translateX(-${progress * maxTranslate}px)`;
-        }
+            // kontak: awan tersingkap, bulan naik, lalu semak dan tanah muncul dari bawah
+            gsap.timeline({
+                defaults: { ease: 'none' },
+                scrollTrigger: { trigger: '#kontak', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
+            })
+                .from('.contact-night__scene', { scale: 1.12, transformOrigin: '50% 100%' }, 0)
+                .from('.contact-night__moon', { y: isPhone ? 20 : 200 }, 0)
+                .from('#kontak .cloud-bank', { y: 70 * reach }, 0)
+                .from('.ground img', { y: (i, el) => 55 * depth(i, el) * reach }, 0);
+        });
+
+        // tinggi halaman berubah saat gambar dan font selesai dimuat
+        let refreshTimer;
+        new ResizeObserver(() => {
+            clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+        }).observe(document.querySelector('main'));
     }
 
-    window.addEventListener('scroll', updateHorizontalScroll, { passive: true });
-    window.addEventListener('resize', updateHorizontalScroll);
-    updateHorizontalScroll();
+    initScrollScenes();
+
+    // ===== POLAROID KARYA KREATIF =====
+    $('.polaroid__flip').on('click', function () {
+        const flipped = this.getAttribute('aria-pressed') === 'true';
+        this.setAttribute('aria-pressed', String(!flipped));
+        this.parentElement.classList.toggle('is-flipped', !flipped);
+    });
+
+    // ===== TAMPILAN PROYEK =====
+    // tiap layar: [nama file, keterangan, lebar, tinggi]
+    const projectShots = {
+        'portapic': [
+            ['01-beranda', 'Beranda', 1100, 791],
+            ['02-layanan', 'Layanan', 1100, 791],
+            ['03-paket-sewa', 'Paket sewa', 1100, 791],
+            ['04-kalkulator-mitra', 'Kalkulator mitra', 1100, 791],
+            ['05-kenapa-porta-pic', 'Kenapa Porta Pic', 1100, 791],
+            ['06-alur-kerja-sama', 'Alur kerja sama', 1100, 791],
+            ['07-galeri', 'Galeri', 1100, 791],
+            ['08-faq', 'FAQ', 1100, 791],
+            ['09-kontak', 'Kontak', 1100, 791],
+            ['m-01-beranda', 'Mobile: Beranda', 480, 1069],
+            ['m-02-layanan', 'Mobile: Layanan', 480, 1069],
+            ['m-03-papan-momen', 'Mobile: Papan momen', 480, 1069],
+            ['m-04-paket-sewa', 'Mobile: Paket sewa', 480, 1069],
+            ['m-05-kalkulator-mitra', 'Mobile: Kalkulator mitra', 480, 1069],
+            ['m-06-alur-kerja-sama', 'Mobile: Alur kerja sama', 480, 1069],
+            ['m-07-galeri', 'Mobile: Galeri', 480, 1069],
+            ['m-08-kontak', 'Mobile: Kontak', 480, 1069]
+        ],
+        'lungsurin': [
+            ['01-beranda', 'Beranda', 1100, 791],
+            ['02-semua-barang', 'Semua barang', 1100, 791],
+            ['03-detail-barang', 'Detail barang', 1100, 791],
+            ['04-kategori', 'Kategori', 1100, 791],
+            ['05-masuk', 'Masuk', 1100, 791],
+            ['m-01-beranda', 'Mobile: Beranda', 480, 1068],
+            ['m-02-pencarian', 'Mobile: Pencarian', 480, 1068],
+            ['m-03-kategori', 'Mobile: Kategori', 480, 1068],
+            ['m-04-detail-barang', 'Mobile: Detail barang', 480, 1068],
+            ['m-05-titik-cod', 'Mobile: Titik COD', 480, 1068],
+            ['m-06-masuk', 'Mobile: Masuk', 480, 1068]
+        ],
+        'tikethub': [
+            ['01-beranda', 'Beranda', 1100, 789],
+            ['02-hasil-pencarian', 'Hasil pencarian', 1100, 789],
+            ['03-detail-event', 'Detail event', 1100, 789],
+            ['04-masuk', 'Masuk', 1100, 790],
+            ['05-pilih-tiket', 'Pilih tiket', 1100, 790],
+            ['06-bayar-qris', 'Bayar QRIS', 1100, 790],
+            ['07-pembayaran-berhasil', 'Pembayaran berhasil', 1100, 789],
+            ['08-tentang-tikethub', 'Tentang TiketHub', 1100, 789],
+            ['09-daftar-umkm', 'Daftar UMKM', 1100, 789],
+            ['m-01-tiket-saya', 'Mobile: Tiket saya', 480, 1047],
+            ['m-02-e-ticket-aktif', 'Mobile: E-ticket aktif', 480, 1047],
+            ['m-03-e-ticket-terpakai', 'Mobile: E-ticket terpakai', 480, 1047]
+        ],
+        'scvi-analyzer': [
+            ['01-beranda', 'Beranda', 1100, 791],
+            ['02-cara-kerja', 'Cara kerja', 1100, 791],
+            ['03-kapabilitas', 'Kapabilitas', 1100, 791],
+            ['04-matriks-tipologi', 'Matriks tipologi', 1100, 791],
+            ['05-ringkasan-hasil', 'Ringkasan hasil', 1100, 791],
+            ['06-hidrologi', 'Hidrologi', 1100, 791],
+            ['07-iklim-dan-deret-waktu', 'Iklim dan deret waktu', 1100, 791],
+            ['08-analisis-spektral', 'Analisis spektral', 1100, 791],
+            ['09-tabel-lengkap', 'Tabel lengkap', 1100, 791]
+        ],
+        'procket': [
+            ['01-pembuka', 'Pembuka', 480, 1070],
+            ['02-masuk', 'Masuk', 480, 1070],
+            ['03-beranda', 'Beranda', 480, 1070],
+            ['04-semua-aset', 'Semua aset', 480, 1070],
+            ['05-pasar-crypto', 'Pasar crypto', 480, 1070],
+            ['06-detail-bitcoin', 'Detail bitcoin', 480, 1070],
+            ['07-pilih-aset', 'Pilih aset', 480, 1070],
+            ['08-target', 'Target', 480, 1070],
+            ['09-pasar-watchlist', 'Pasar watchlist', 480, 1070],
+            ['10-tambah-aset', 'Tambah aset', 480, 1070],
+            ['11-detail-target', 'Detail target', 480, 1070],
+            ['12-buat-target', 'Buat target', 480, 1070],
+            ['13-akun', 'Akun', 480, 1070],
+            ['14-tema', 'Tema', 480, 1070],
+            ['15-mata-uang', 'Mata uang', 480, 1070],
+            ['16-bantuan', 'Bantuan', 480, 1070]
+        ],
+        'bahan-ajar': [
+            ['01-pembuka', 'Pembuka', 480, 1116],
+            ['02-masuk-siswa', 'Masuk siswa', 480, 1116],
+            ['03-peta-petualangan', 'Peta petualangan', 480, 1116],
+            ['04-pengantar-modul', 'Pengantar modul', 480, 1116],
+            ['05-simulasi-pilih-bahan', 'Simulasi pilih bahan', 480, 1116],
+            ['06-hasil-simulasi', 'Hasil simulasi', 480, 1116],
+            ['07-latihan', 'Latihan', 480, 1116],
+            ['08-lencana', 'Lencana', 480, 1116],
+            ['guru-01-login-guru', 'Guru: Login guru', 480, 1116],
+            ['guru-02-rekap', 'Guru: Rekap', 480, 1116],
+            ['guru-03-miskonsepsi', 'Guru: Miskonsepsi', 480, 1116],
+            ['guru-04-siswa', 'Guru: Siswa', 480, 1116],
+            ['guru-05-bank-soal', 'Guru: Bank soal', 480, 1116],
+            ['guru-06-evaluasi', 'Guru: Evaluasi', 480, 1116],
+            ['guru-07-pengaturan', 'Guru: Pengaturan', 480, 1116],
+            ['guru-08-impor-soal', 'Guru: Impor soal', 480, 1116]
+        ]
+    };
+
+    // judul, keterangan, dan sampul diambil dari kartu di halaman
+    const projects = [...document.querySelectorAll('.project-cover')].map((cover) => {
+        const card = cover.closest('article');
+        return {
+            key: cover.dataset.project,
+            cover,
+            title: card.querySelector('h3').textContent,
+            kind: card.querySelector('.project-kind').textContent,
+            note: card.querySelector('.project-note').textContent,
+            desc: card.querySelector('p').textContent,
+            detail: card.querySelector('template')
+        };
+    });
+
+    const projectView = document.getElementById('project-view');
+    const projectScroll = document.getElementById('project-scroll');
+    const projectTrack = document.getElementById('project-track');
+    const projectDetail = document.getElementById('project-detail');
+    const projectHash = '#proyek/';
+    let activeProject = -1;
+
+    projects.forEach((project, index) => {
+        const slide = project.cover.cloneNode(true);
+        slide.removeAttribute('data-project');
+        slide.addEventListener('click', () => {
+            if (index === activeProject) showProjectDetail();
+            else goToProject(index);
+        });
+        projectTrack.appendChild(slide);
+    });
+
+    function scrollMode() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
+    // layar desktop satu per panel, layar HP berpasangan (tiga bila sisanya ganjil)
+    function groupShots(shots) {
+        const groups = [];
+        const phones = shots.filter(([, , w, h]) => h > w);
+        shots.filter(([, , w, h]) => w >= h).forEach((shot) => groups.push([shot]));
+        while (phones.length) groups.push(phones.splice(0, phones.length === 3 ? 3 : 2));
+        return groups;
+    }
+
+    function renderProject(index) {
+        if (index === activeProject) return;
+        activeProject = index;
+        const { key, title, kind, note, desc, detail, cover } = projects[index];
+        const next = projects[(index + 1) % projects.length];
+
+        [...projectTrack.children].forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        document.getElementById('project-count').textContent = `${index + 1} / ${projects.length}`;
+        document.getElementById('project-prev').disabled = index === 0;
+        document.getElementById('project-next').disabled = index === projects.length - 1;
+
+        const panels = groupShots(projectShots[key]).map((group) => `
+            <div class="project-panel" style="background-color:${cover.style.backgroundColor}">
+                ${group.map(([file, caption, w, h]) => `
+                <figure class="${h > w ? 'is-phone' : ''}">
+                    <img src="img/proyek/${key}/${file}.webp" width="${w}" height="${h}" alt="${title}, ${caption}" loading="lazy">
+                    <figcaption>${caption}</figcaption>
+                </figure>`).join('')}
+            </div>`).join('');
+
+        projectDetail.innerHTML = `
+            <h2 id="project-title" class="font-hero">${detail ? detail.dataset.title : title}</h2>
+            ${detail ? detail.innerHTML : `
+            <p class="project-view__meta">${kind} <span aria-hidden="true">•</span> ${note}</p>
+            <p class="project-view__desc">${desc}</p>`}
+            ${panels}
+            <button type="button" class="project-view__following" id="project-following">
+                <span>Proyek berikutnya</span>
+                <strong class="font-hero">${next.title} <i class="fa-solid fa-arrow-right text-base" aria-hidden="true"></i></strong>
+            </button>`;
+
+        if (projectView.open) history.replaceState(history.state, '', projectHash + key);
+    }
+
+    function goToProject(index, behavior = scrollMode()) {
+        const slide = projectTrack.children[index];
+        if (!slide) return;
+        projectScroll.scrollTo({ top: 0, behavior });
+        projectTrack.scrollTo({
+            left: slide.offsetLeft - (projectTrack.clientWidth - slide.offsetWidth) / 2,
+            behavior
+        });
+    }
+
+    function showProjectDetail() {
+        projectScroll.scrollTo({ top: projectDetail.offsetTop, behavior: scrollMode() });
+    }
+
+    function openProject(key) {
+        const index = projects.findIndex((project) => project.key === key);
+        if (index < 0) return;
+        // tanpa transisi saat dibuka, supaya sampul langsung terang
+        projectTrack.classList.add('is-opening');
+        projectView.showModal();
+        document.body.style.overflow = 'hidden';
+        renderProject(index);
+        goToProject(index, 'instant');
+        getComputedStyle(projectTrack.children[index]).opacity;
+        projectTrack.classList.remove('is-opening');
+        projectScroll.focus();
+    }
+
+    // proyek yang paling dekat ke tengah menjadi proyek aktif
+    projectTrack.addEventListener('scroll', () => {
+        if (!projectView.open) return;
+        const center = projectTrack.scrollLeft + projectTrack.clientWidth / 2;
+        const distance = (slide) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+        const slides = [...projectTrack.children];
+        renderProject(slides.indexOf(slides.reduce((a, b) => (distance(b) < distance(a) ? b : a))));
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        if (projectView.open) goToProject(activeProject, 'instant');
+    });
+
+    $('[data-project]').on('click', function () {
+        history.pushState({ project: true }, '', projectHash + this.dataset.project);
+        openProject(this.dataset.project);
+    });
+
+    $('#project-prev').on('click', () => goToProject(activeProject - 1));
+    $('#project-next').on('click', () => goToProject(activeProject + 1));
+    $('#project-more').on('click', showProjectDetail);
+    $('#project-close').on('click', closeProject);
+    $(projectDetail).on('click', '#project-following', () => goToProject((activeProject + 1) % projects.length));
+
+    projectView.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        goToProject(activeProject + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    // tombol kembali di browser menutup proyek, dan tautan #proyek/... bisa dibagikan
+    function closeProject() {
+        projectView.close();
+        document.body.style.overflow = '';
+        if (!location.hash.startsWith(projectHash)) return;
+        if (history.state && history.state.project) history.back();
+        else history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    // tombol Esc
+    projectView.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeProject();
+    });
+
+    window.addEventListener('popstate', () => {
+        const isProject = location.hash.startsWith(projectHash);
+        if (projectView.open && !isProject) closeProject();
+        if (!projectView.open && isProject) openProject(location.hash.slice(projectHash.length));
+    });
+
+    if (location.hash.startsWith(projectHash)) openProject(location.hash.slice(projectHash.length));
 
     // ===== HIRE ME MODAL OVERLAY =====
     const hireModal = $('#hire-modal');
@@ -315,129 +599,6 @@ $(document).ready(function () {
                 toast.remove();
             }, 400);
         }, 4000);
-    }
-
-    // ===== NUGRAHA ALIGNMENT (posisi setelah akhir aditya) =====
-    function alignNugraha() {
-        const aditya = document.getElementById('word-aditya');
-        const nugrahaLine = document.getElementById('nugraha-line');
-        const titleEl = document.getElementById('hero-title');
-        if (!aditya || !nugrahaLine || !titleEl) return;
-
-        // Di mobile/layar sempit (< 768px): jangan geser agar teks tidak overflow ke kanan
-        if (window.innerWidth < 768) {
-            nugrahaLine.style.paddingLeft = '0px';
-            return;
-        }
-
-        const titleLeft = titleEl.getBoundingClientRect().left;
-        const adityaRight = aditya.getBoundingClientRect().right;
-        const offset = adityaRight - titleLeft;
-
-        // Pastikan tidak melampaui lebar container
-        const containerWidth = titleEl.parentElement ? titleEl.parentElement.offsetWidth : window.innerWidth;
-        const nugrahaWord = document.getElementById('word-nugraha');
-        const nugrahaWidth = nugrahaWord ? nugrahaWord.offsetWidth : 200;
-
-        if (offset + nugrahaWidth > containerWidth) {
-            nugrahaLine.style.paddingLeft = '0px';
-        } else {
-            nugrahaLine.style.paddingLeft = offset + 'px';
-        }
-    }
-
-    // Run on load, resize, and after fonts settle
-    alignNugraha();
-    window.addEventListener('resize', alignNugraha);
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(alignNugraha);
-    }
-
-    // ===== GSAP HERO KINETIC TEXT ANIMATION =====
-    function initHeroTextAnimation() {
-        const title = document.getElementById('hero-title');
-        if (!title || typeof gsap === 'undefined') return;
-
-        const chars = title.querySelectorAll('.hero-char');
-        const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*#%&!?';
-
-        function playEntrance() {
-            const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-
-            chars.forEach((char, index) => {
-                const finalChar = char.getAttribute('data-char') || char.textContent;
-                const randomRot = (Math.random() - 0.5) * 36; // -18deg s/d +18deg
-
-                // reset state
-                gsap.set(char, {
-                    opacity: 0,
-                    y: 65,
-                    scale: 0.25,
-                    rotation: randomRot,
-                    color: '#faf9f5'
-                });
-
-                // animate in with stagger
-                tl.to(char, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    rotation: 0,
-                    duration: 0.8,
-                    ease: 'back.out(2.4)',
-                    onStart: function () {
-                        // scramble effect
-                        let iterations = 0;
-                        const maxIterations = 4;
-                        const interval = setInterval(() => {
-                            if (iterations < maxIterations) {
-                                char.textContent = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-                                iterations++;
-                            } else {
-                                char.textContent = finalChar;
-                                clearInterval(interval);
-                            }
-                        }, 35);
-                    }
-                }, index * 0.04);
-            });
-        }
-
-        // Jalankan intro animation saat pertama kali load
-        playEntrance();
-        // Re-align Nugraha setelah animasi selesai
-        setTimeout(alignNugraha, 1200);
-
-        // Interactive hover physics per character
-        chars.forEach((char) => {
-            char.addEventListener('mouseenter', function () {
-                gsap.killTweensOf(this);
-                const jumpRot = (Math.random() - 0.5) * 28;
-                gsap.timeline()
-                    .to(this, {
-                        y: -22,
-                        scale: 1.22,
-                        rotation: jumpRot,
-                        color: '#60a5fa',
-                        duration: 0.16,
-                        ease: 'power2.out'
-                    })
-                    .to(this, {
-                        y: 0,
-                        scale: 1,
-                        rotation: 0,
-                        color: '#faf9f5',
-                        duration: 0.75,
-                        ease: 'elastic.out(1.4, 0.35)'
-                    });
-            });
-        });
-
-        // Klik judul untuk putar ulang animasi
-        title.addEventListener('click', function () {
-            playEntrance();
-            setTimeout(alignNugraha, 1200);
-        });
     }
 
     // ===== CONTACT 3D CARD STACK & TILT =====
@@ -719,6 +880,5 @@ $(document).ready(function () {
     }
 
     // Jalankan inisialisasi GSAP
-    initHeroTextAnimation();
     initContactCardStack();
 });
