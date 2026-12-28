@@ -126,7 +126,7 @@
                         <span>Founder Portapic</span>
                     </p>
                 </div>
-                <img src="img/aditya-cutout.webp" width="663" height="1005" alt="Foto Ahmad Aditya Nugraha" class="hero-cover__photo">
+                <img src="img/aditya-outline.webp" width="689" height="1018" alt="Foto Ahmad Aditya Nugraha" class="hero-cover__photo">
             </div>
             <div class="cloud-bank" aria-hidden="true">
                 <img src="img/awan-tengah.svg" alt="" data-depth="2">
@@ -626,7 +626,7 @@
                 <div class="flex justify-between items-end gap-4 flex-wrap">
                     <div>
                         <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-1">Karya Kreatif</h2>
-                        <p class="text-charcoal text-base mt-2">Klik foto untuk membaca keterangannya.</p>
+                        <p class="text-charcoal text-base mt-2">Klik kartu untuk membaliknya dan membaca keterangannya.</p>
                     </div>
                     <div class="flex gap-2 flex-wrap">
                         <button class="filter-chip active bg-canvas border border-hairline text-ink px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 hover:border-ink" data-filter="all" id="filter-semua">Semua</button>
@@ -636,88 +636,180 @@
                 </div>
             </div>
 
-            <div class="w-full max-w-[1440px] mx-auto px-6">
-                <div class="polaroids">
+            <div class="badges">
+                <div class="badges__track" id="badge-track">
+                    <svg class="badges__rope" aria-hidden="true"><path/><path/><path/></svg>
+
                     <!-- Jemari Usang -->
-                    <article class="portfolio-card polaroid" data-category="film">
-                        <div class="polaroid__inner">
-                            <div class="polaroid__front">
-                                <img src="./img/jemariusang.jpg" alt="" loading="lazy">
-                                <h3>Jemari Usang</h3>
-                                <span class="polaroid__note"><i class="fa-solid fa-trophy text-brick mr-1" aria-hidden="true"></i>Juara 3 FLS2N Jatim 2023</span>
+                    <article class="badge" data-category="film">
+                        <span class="badge__strap" aria-hidden="true"></span>
+                        <div class="badge__card">
+                            <div class="badge__inner">
+                                <div class="badge__front">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Film</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <img src="./img/jemariusang.jpg" alt="" loading="lazy">
+                                        <h3>Jemari Usang</h3>
+                                        <p class="badge__kind">Film Pendek</p>
+                                        <div class="badge__tags"><span>Juara 3</span><span>FLS2N Jatim 2023</span></div>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 01</span></p>
+                                    </div>
+                                </div>
+                                <div class="badge__back">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Film</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <p class="badge__title">Jemari Usang</p>
+                                        <p class="badge__desc">Film pendek tentang perjalanan seorang seniman tradisional yang berjuang melestarikan warisan budaya di tengah arus modernisasi.</p>
+                                        <a class="badge__link" href="https://youtu.be/ugjf2Ie7J_M" target="_blank" rel="noopener" aria-label="Tonton Jemari Usang di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 01</span></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="polaroid__back">
-                                <span class="polaroid__kind">Film Pendek</span>
-                                <p>Film pendek tentang perjalanan seorang seniman tradisional yang berjuang melestarikan warisan budaya di tengah arus modernisasi.</p>
-                            <a class="polaroid__link" href="https://youtu.be/ugjf2Ie7J_M" target="_blank" rel="noopener" aria-label="Tonton Jemari Usang di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
-                            </div>
+                            <button type="button" class="badge__flip" aria-pressed="false" aria-label="Balik kartu Jemari Usang"></button>
                         </div>
-                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Jemari Usang"></button>
                     </article>
 
                     <!-- Warisan -->
-                    <article class="portfolio-card polaroid" data-category="film">
-                        <div class="polaroid__inner">
-                            <div class="polaroid__front">
-                                <img src="./img/warisan.jpg" alt="" loading="lazy">
-                                <h3>Warisan</h3>
-                                <span class="polaroid__note"><i class="fa-solid fa-trophy text-brick mr-1" aria-hidden="true"></i>Juara 2 FLS2N Jatim 2022</span>
+                    <article class="badge" data-category="film">
+                        <span class="badge__strap" aria-hidden="true"></span>
+                        <div class="badge__card">
+                            <div class="badge__inner">
+                                <div class="badge__front">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Film</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <img src="./img/warisan.jpg" alt="" loading="lazy">
+                                        <h3>Warisan</h3>
+                                        <p class="badge__kind">Film Pendek</p>
+                                        <div class="badge__tags"><span>Juara 2</span><span>FLS2N Jatim 2022</span></div>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 02</span></p>
+                                    </div>
+                                </div>
+                                <div class="badge__back">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Film</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <p class="badge__title">Warisan</p>
+                                        <p class="badge__desc">Kisah keluarga tentang tradisi yang diwariskan turun-temurun dan tantangan generasi muda untuk menjaga amanah tersebut.</p>
+                                        <a class="badge__link" href="https://youtu.be/XZuUHl8WnVE" target="_blank" rel="noopener" aria-label="Tonton Warisan di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 02</span></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="polaroid__back">
-                                <span class="polaroid__kind">Film Pendek</span>
-                                <p>Kisah keluarga tentang tradisi yang diwariskan turun-temurun dan tantangan generasi muda untuk menjaga amanah tersebut.</p>
-                            <a class="polaroid__link" href="https://youtu.be/XZuUHl8WnVE" target="_blank" rel="noopener" aria-label="Tonton Warisan di YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Tonton di YouTube</a>
-                            </div>
+                            <button type="button" class="badge__flip" aria-pressed="false" aria-label="Balik kartu Warisan"></button>
                         </div>
-                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Warisan"></button>
                     </article>
 
                     <!-- Aftermovie Event -->
-                    <article class="portfolio-card polaroid" data-category="film">
-                        <div class="polaroid__inner">
-                            <div class="polaroid__front">
-                                <img src="./img/aftermovie.jpg" alt="" loading="lazy">
-                                <h3>Aftermovie Event</h3>
-                                <span class="polaroid__note"><i class="fa-solid fa-video text-brick mr-1" aria-hidden="true"></i>Produksi Aftermovie</span>
+                    <article class="badge" data-category="film">
+                        <span class="badge__strap" aria-hidden="true"></span>
+                        <div class="badge__card">
+                            <div class="badge__inner">
+                                <div class="badge__front">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Video</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <img src="./img/aftermovie.jpg" alt="" loading="lazy">
+                                        <h3>Aftermovie Event</h3>
+                                        <p class="badge__kind">Videografi</p>
+                                        <div class="badge__tags"><span>Produksi Aftermovie</span></div>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 03</span></p>
+                                    </div>
+                                </div>
+                                <div class="badge__back">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Video</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <p class="badge__title">Aftermovie Event</p>
+                                        <p class="badge__desc">Dokumentasi visual berbagai event kampus dan komunitas yang dikemas dalam bentuk aftermovie yang dinamis dan emosional.</p>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 03</span></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="polaroid__back">
-                                <span class="polaroid__kind">Videografi</span>
-                                <p>Dokumentasi visual berbagai event kampus dan komunitas yang dikemas dalam bentuk aftermovie yang dinamis dan emosional.</p>
-                            </div>
+                            <button type="button" class="badge__flip" aria-pressed="false" aria-label="Balik kartu Aftermovie Event"></button>
                         </div>
-                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto Aftermovie Event"></button>
                     </article>
 
                     <!-- PKKMB 2025 Animation -->
-                    <article class="portfolio-card polaroid" data-category="design">
-                        <div class="polaroid__inner">
-                            <div class="polaroid__front">
-                                <img src="./img/gif.jpg" alt="" loading="lazy">
-                                <h3>PKKMB 2025 Animation</h3>
-                                <span class="polaroid__note"><i class="fa-solid fa-film text-brick mr-1" aria-hidden="true"></i>Aset Media Resmi</span>
+                    <article class="badge" data-category="design">
+                        <span class="badge__strap" aria-hidden="true"></span>
+                        <div class="badge__card">
+                            <div class="badge__inner">
+                                <div class="badge__front">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Animasi</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <img src="./img/gif.jpg" alt="" loading="lazy">
+                                        <h3>PKKMB 2025 Animation</h3>
+                                        <p class="badge__kind">Grafis Bergerak</p>
+                                        <div class="badge__tags"><span>Aset Media Resmi</span></div>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 04</span></p>
+                                    </div>
+                                </div>
+                                <div class="badge__back">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Animasi</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <p class="badge__title">PKKMB 2025 Animation</p>
+                                        <p class="badge__desc">Animasi grafis untuk media resmi PKKMB 2025, menggabungkan motion graphics dengan visual storytelling.</p>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 04</span></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="polaroid__back">
-                                <span class="polaroid__kind">Grafis Bergerak</span>
-                                <p>Animasi grafis untuk media resmi PKKMB 2025, menggabungkan motion graphics dengan visual storytelling.</p>
-                            </div>
+                            <button type="button" class="badge__flip" aria-pressed="false" aria-label="Balik kartu PKKMB 2025 Animation"></button>
                         </div>
-                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto PKKMB 2025 Animation"></button>
                     </article>
 
                     <!-- STUDEX Branding -->
-                    <article class="portfolio-card polaroid" data-category="design">
-                        <div class="polaroid__inner">
-                            <div class="polaroid__front">
-                                <img src="./img/stud1.jpg" alt="" loading="lazy">
-                                <h3>STUDEX Branding</h3>
-                                <span class="polaroid__note"><i class="fa-solid fa-palette text-brick mr-1" aria-hidden="true"></i>Branding Visual</span>
+                    <article class="badge" data-category="design">
+                        <span class="badge__strap" aria-hidden="true"></span>
+                        <div class="badge__card">
+                            <div class="badge__inner">
+                                <div class="badge__front">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Desain</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <img src="./img/stud1.jpg" alt="" loading="lazy">
+                                        <h3>STUDEX Branding</h3>
+                                        <p class="badge__kind">Desain Grafis</p>
+                                        <div class="badge__tags"><span>Branding Visual</span></div>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 05</span></p>
+                                    </div>
+                                </div>
+                                <div class="badge__back">
+                                    <div class="badge__head">
+                                        <span class="badge__owner">ahmdaadit</span>
+                                        <span class="badge__pill">Desain</span>
+                                    </div>
+                                    <div class="badge__body">
+                                        <p class="badge__title">STUDEX Branding</p>
+                                        <p class="badge__desc">Proyek branding visual untuk STUDEX, menciptakan identitas visual yang kuat dan memorable.</p>
+                                        <p class="badge__foot"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Karya 05</span></p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="polaroid__back">
-                                <span class="polaroid__kind">Desain Grafis</span>
-                                <p>Proyek branding visual untuk STUDEX, menciptakan identitas visual yang kuat dan memorable.</p>
-                            </div>
+                            <button type="button" class="badge__flip" aria-pressed="false" aria-label="Balik kartu STUDEX Branding"></button>
                         </div>
-                        <button type="button" class="polaroid__flip" aria-pressed="false" aria-label="Balik foto STUDEX Branding"></button>
                     </article>
                 </div>
             </div>
@@ -755,30 +847,39 @@
                         </div>
                     </div>
 
-                    <!-- 3D Card Stack Container -->
-                    <div class="flex flex-col items-center lg:items-end justify-center fade-in-up mt-10 lg:mt-0 relative">
-                        <!-- interactive wrapper -->
-                        <div class="card-stack-wrapper relative w-[310px] h-[350px] sm:w-[380px] sm:h-[430px]" id="contact-card-stack">
-                            
-                            <!-- Card 1 (Atas - Ahmad) -->
-                            <div class="contact-card is-behind" data-id="1" title="Ahmad — Klik untuk menukar">
-                                <img src="img/contact-card-ahmad.png" alt="Ahmad" loading="lazy">
-                            </div>
+                    <!-- kartu koleksi -->
+                    <div class="flex flex-col items-center justify-self-center lg:justify-self-end fade-in-up mt-10 lg:mt-0 relative">
+                        <div class="collect-deck" id="collect-deck">
+                            <article class="collect-card collect-card--nugraha">
+                                <div class="collect-card__frame">
+                                    <div class="collect-card__face">
+                                        <div class="collect-card__photo"><img src="img/koleksi-nugraha.webp" width="370" height="522" alt="" loading="lazy"></div>
+                                        <h3 class="collect-card__name">Nugraha</h3>
+                                    </div>
+                                </div>
+                            </article>
 
-                            <!-- Card 2 (Tengah - Aditya) -->
-                            <div class="contact-card is-behind" data-id="2" title="Aditya — Klik untuk menukar">
-                                <img src="img/contact-card-aditya.png" alt="Aditya" loading="lazy">
-                            </div>
+                            <article class="collect-card collect-card--ahmad">
+                                <div class="collect-card__frame">
+                                    <div class="collect-card__face">
+                                        <div class="collect-card__photo"><img src="img/koleksi-ahmad.webp" width="416" height="500" alt="" loading="lazy"></div>
+                                        <h3 class="collect-card__name">Ahmad</h3>
+                                    </div>
+                                </div>
+                            </article>
 
-                            <!-- Card 3 (Bawah - Nugraha - Posisi awal paling depan) -->
-                            <div class="contact-card is-front" data-id="3" title="Nugraha — Klik untuk menukar">
-                                <img src="img/contact-card-nugraha.png" alt="Nugraha" loading="lazy">
-                            </div>
-
+                            <article class="collect-card collect-card--aditya">
+                                <div class="collect-card__frame">
+                                    <div class="collect-card__face">
+                                        <div class="collect-card__photo"><img src="img/aditya-cutout.webp" width="663" height="1005" alt="" loading="lazy"></div>
+                                        <h3 class="collect-card__name">Aditya</h3>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
-                        <p class="text-xs text-white bg-ink/80 rounded-full px-3 py-1.5 mt-4 flex items-center gap-1.5 select-none pointer-events-none">
-                            <i class="fa-solid fa-arrow-pointer text-[11px]"></i> Klik foto untuk menukar posisi
-                        </p>
+                        <button type="button" id="btn-next-card" class="text-sm font-medium text-white bg-ink/80 hover:bg-ink rounded-full px-4 py-2.5 mt-6 flex items-center gap-2 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-rotate text-xs" aria-hidden="true"></i> Ganti kartu
+                        </button>
                     </div>
 
                 </div>
