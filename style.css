@@ -291,115 +291,255 @@
 .fade-in-up[data-delay="300"] { transition-delay: 0.3s; }
 .fade-in-up[data-delay="400"] { transition-delay: 0.4s; }
 
-.portfolio-card {
-    border-radius: 16px;
-    overflow: hidden;
-    background-color: #ffffff;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
-    box-sizing: border-box;
+/* ===== KARYA KREATIF: KARTU GANTUNG ===== */
+/* di layar sempit barisnya digeser ke samping, supaya talinya tetap satu */
+.badges {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
 }
 
-/* ===== KARYA KREATIF: POLAROID ===== */
-.polaroids {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 32px 28px;
-    padding: 12px 0;
+.badges::-webkit-scrollbar {
+    display: none;
 }
 
-.polaroid {
-    --tilt: -2.5deg;
+.badges__track {
     position: relative;
-    width: 236px;
-    overflow: visible;
-    background: none;
-    box-shadow: none;
-    perspective: 1000px;
-    transform: rotate(var(--tilt));
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 8px 32px 48px;
 }
 
-.polaroid:nth-child(2) { --tilt: 1.8deg; }
-.polaroid:nth-child(3) { --tilt: -1.2deg; }
-.polaroid:nth-child(4) { --tilt: 2.6deg; }
-.polaroid:nth-child(5) { --tilt: -1.8deg; }
+/* garisnya digambar di script.js mengikuti posisi kartu */
+.badges__rope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 60px;
+    overflow: visible;
+    pointer-events: none;
+}
 
-/* klik menembus ke tombol balik di bawahnya, kecuali pada tautan */
-.polaroid__inner {
+.badges__rope path {
+    fill: none;
+    stroke: #10233f;
+    stroke-width: 15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.badges__rope path:nth-child(2) { stroke: #a9473c; stroke-width: 9; }
+.badges__rope path:nth-child(3) { stroke: #f5edd8; stroke-width: 3; }
+
+.badge {
+    --tilt: -1.1deg;
+    --strap: #10233f;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: clamp(224px, (100vw - 140px) / 5, 262px);
+    scroll-snap-align: center;
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 26px;
+}
+
+.badge:nth-of-type(even) {
+    --tilt: 1.1deg;
+    --strap: #a9473c;
+}
+
+.badge:nth-of-type(3) { --tilt: -0.7deg; }
+
+.badge__strap {
     position: relative;
     z-index: 1;
+    width: 22px;
+    height: 98px;
+    margin: 0 auto;
+    background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(255, 255, 255, 0.45) 22px 23px) var(--strap);
     pointer-events: none;
-    display: grid;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    clip-path: inset(0 -6px -30px);
 }
 
-.polaroid.is-flipped .polaroid__inner {
+/* pengait logam */
+.badge__strap::before,
+.badge__strap::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.badge__strap::before {
+    bottom: -8px;
+    width: 20px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 5px;
+    background-color: #0a1526;
+}
+
+.badge__strap::after {
+    bottom: -30px;
+    width: 10px;
+    height: 24px;
+    border: 2px solid #0a1526;
+    border-radius: 3px;
+    background-color: #d5deea;
+}
+
+.badge__card {
+    position: relative;
+    flex: 1;
+    perspective: 1100px;
+}
+
+/* klik menembus ke tombol balik di bawahnya, kecuali pada tautan */
+.badge__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    height: 100%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.badge.is-flipped .badge__inner {
     transform: rotateY(180deg);
 }
 
-.polaroid__front,
-.polaroid__back {
+.badge__front,
+.badge__back {
     grid-area: 1 / 1;
-    padding: 12px 12px 18px;
-    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 22px;
     background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(17, 40, 70, 0.22), 0 12px 26px rgba(17, 40, 70, 0.14);
+    box-shadow: 0 0 0 1px rgba(16, 35, 63, 0.1), 0 16px 30px rgba(16, 35, 63, 0.14);
+    color: #10233f;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
 
-.polaroid__front img {
+.badge__back {
+    transform: rotateY(180deg);
+}
+
+.badge__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 32px 14px 12px;
+    background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(255, 255, 255, 0.09) 8px 9px) var(--strap);
+    color: #ffffff;
+}
+
+/* lubang kartu */
+.badge__head::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 40px;
+    height: 8px;
+    border-radius: 99px;
+    background-color: #ffffff;
+    transform: translateX(-50%);
+}
+
+.badge__owner {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.badge__pill {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background-color: #f5edd8;
+    color: #10233f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 12px 14px 14px;
+}
+
+.badge__front img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     margin-bottom: 14px;
-    border-radius: 2px;
+    border-radius: 14px;
     object-fit: cover;
 }
 
-.polaroid__front h3 {
-    color: #10233f;
-    font-size: 17px;
+.badge__front h3,
+.badge__title {
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.25;
 }
 
-.polaroid__note {
-    display: block;
-    margin-top: 4px;
+.badge__kind {
+    margin-top: 2px;
+    color: #4a5a72;
+    font-size: 14px;
+}
+
+.badge__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 14px;
+}
+
+.badge__tags span {
+    padding: 4px 9px;
+    border-radius: 99px;
+    background-color: #f5edd8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed #d9cfb6;
     color: #4a5a72;
     font-size: 13px;
-    line-height: 1.4;
+    font-weight: 600;
 }
 
-.polaroid__back {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px;
-    background-color: #fbf7ec;
-    color: #10233f;
-    transform: rotateY(180deg);
-}
-
-.polaroid__kind {
-    color: #a9473c;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.polaroid__back p {
-    font-size: 15px;
+.badge__desc {
+    margin: 8px 0 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
-.polaroid__link {
+.badge__link {
     align-self: flex-start;
+    margin-bottom: 12px;
     padding: 6px 0;
-    color: #a9473c;
+    color: #1d4ed8;
     font-size: 14px;
     font-weight: 700;
     text-decoration: underline;
@@ -407,74 +547,43 @@
     visibility: hidden;
 }
 
-.polaroid.is-flipped .polaroid__link {
+.badge.is-flipped .badge__link {
     visibility: visible;
     pointer-events: auto;
 }
 
-.polaroid__link:hover {
-    color: #7f3129;
+.badge__link:hover {
+    color: #10233f;
 }
 
-.polaroid__link:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 2px;
-}
-
-.polaroid__flip {
+.badge__flip {
     position: absolute;
     inset: 0;
-    border-radius: 4px;
+    border-radius: 22px;
     cursor: pointer;
 }
 
-.polaroid__flip:focus-visible {
+.badge__link:focus-visible,
+.badge__flip:focus-visible {
     outline: 3px solid #2563eb;
-    outline-offset: 4px;
+    outline-offset: 3px;
 }
 
-@media (hover: hover) {
-    .polaroid:hover {
-        z-index: 1;
-        transform: rotate(0deg) translateY(-6px);
+/* berayun sebentar saat kursor datang */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .badge:hover {
+        animation: badge-swing 1.1s ease-in-out;
     }
 }
 
-@media (max-width: 639px) {
-    .polaroids {
-        gap: 22px 16px;
-    }
-
-    .polaroid {
-        width: calc((100% - 16px) / 2);
-    }
-
-    .polaroid__front {
-        padding: 8px 8px 14px;
-    }
-
-    .polaroid__front h3 {
-        font-size: 15px;
-    }
-
-    .polaroid__note {
-        font-size: 12px;
-    }
-
-    .polaroid__back {
-        padding: 12px;
-        gap: 6px;
-    }
-
-    .polaroid__back p {
-        font-size: 13px;
-        line-height: 1.5;
-    }
+@keyframes badge-swing {
+    25% { transform: rotate(calc(var(--tilt) * -1)); }
+    50% { transform: rotate(calc(var(--tilt) * 1.5)); }
+    75% { transform: rotate(calc(var(--tilt) * 0.3)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .polaroid,
-    .polaroid__inner {
+    .badge__inner {
         transition: none;
     }
 }
@@ -1197,40 +1306,100 @@
     }
 }
 
-/* ===== CONTACT CARD STACK (FAN & SHUFFLE) ===== */
-.card-stack-wrapper {
+/* ===== KARTU KOLEKSI (KONTAK) ===== */
+.collect-deck {
     position: relative;
-}
-
-.contact-card {
-    position: absolute;
-    width: 50%;
-    border-radius: 14px;
+    width: 250px;
+    aspect-ratio: 5 / 7.2;
+    margin: 0 30px;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    will-change: transform, filter;
-    transition: filter 0.35s ease;
 }
 
-.contact-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
+.collect-card {
+    --theme: #2563eb;
+    --ray: #3f78ef;
+    position: absolute;
+    inset: 0;
+    perspective: 900px;
+    will-change: transform;
+}
+
+.collect-card--ahmad { --theme: #a9473c; --ray: #b95a4e; }
+.collect-card--nugraha { --theme: #10233f; --ray: #1d3860; }
+
+.collect-card__frame {
+    position: relative;
+    height: 100%;
+    padding: 11px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #d9b25f, #fff1c9 28%, #d2a850 52%, #ffefc0 74%, #c39a45);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+}
+
+/* kilau yang mengikuti kursor, posisinya diatur di script.js */
+.collect-card__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 0%), rgba(255, 255, 255, 0.55), transparent 45%);
+    opacity: var(--shine, 0);
+    transition: opacity 0.3s ease;
     pointer-events: none;
 }
 
-.contact-card.is-front {
-    filter: brightness(1) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+.collect-card__face {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #fbf7ec;
+    color: #10233f;
 }
 
-.contact-card.is-behind {
-    filter: brightness(0.92) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+.collect-card__name {
+    padding: 8px 0 2px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
 }
 
-.contact-card:hover {
-    filter: brightness(1.02) drop-shadow(0 24px 36px rgba(37, 99, 235, 0.25));
+.collect-card__photo {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 0;
+    padding-top: 18px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: repeating-conic-gradient(from 0deg at 50% 65%, var(--theme) 0 12deg, var(--ray) 12deg 24deg);
 }
 
+.collect-card__photo img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+}
+
+#btn-next-card:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+    .collect-deck {
+        width: 306px;
+        margin: 0 52px;
+    }
+
+    .collect-card__name { font-size: 28px; }
+}
