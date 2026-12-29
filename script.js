@@ -113,6 +113,26 @@ $(document).ready(function () {
         $("#toggle-menu").find("i").removeClass("fa-xmark").addClass("fa-bars");
     });
 
+    // ===== DROPDOWN HUBUNGI (DESKTOP) =====
+    const ctaButton = document.getElementById('nav-cta');
+    const ctaMenu = document.getElementById('cta-menu');
+
+    function toggleCtaMenu(open) {
+        ctaMenu.classList.toggle('is-open', open);
+        ctaButton.setAttribute('aria-expanded', open);
+    }
+
+    ctaButton.addEventListener('click', () => toggleCtaMenu(!ctaMenu.classList.contains('is-open')));
+    // tutup saat memilih isi menu atau mengeklik di luar
+    document.addEventListener('click', (event) => {
+        if (!ctaButton.contains(event.target)) toggleCtaMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !ctaMenu.classList.contains('is-open')) return;
+        toggleCtaMenu(false);
+        ctaButton.focus();
+    });
+
     // ===== SMOOTH SCROLL =====
     $("a[href^='#']").on("click", function (event) {
         if (this.hash !== "") {
