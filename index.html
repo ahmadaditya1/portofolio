@@ -84,10 +84,18 @@
 
             <!-- Action Button / Mobile Menu -->
             <div class="flex items-center gap-2">
-                <a href="#kontak" class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full transition-all duration-200 hidden sm:inline-flex items-center gap-1.5" id="nav-cta">
-                    <span>Hubungi</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
+                <div class="relative hidden sm:block" id="cta-wrap">
+                    <button type="button" class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer" id="nav-cta" aria-expanded="false" aria-controls="cta-menu">
+                        <span>Hubungi</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]" aria-hidden="true"></i>
+                    </button>
+                    <div class="cta-menu" id="cta-menu">
+                        <a href="#kontak"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Kirim pesan</a>
+                        <a href="dokumen/CV-Ahmad-Aditya-Nugraha.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i> Unduh CV <span>PDF</span></a>
+                        <a href="https://github.com/ahmadaditya1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/aditya-nugraha-944099326/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+                    </div>
+                </div>
                 <button class="hidden max-md:flex w-9 h-9 rounded-full text-sm items-center justify-center transition-all duration-200 cursor-pointer" id="toggle-menu" aria-label="Toggle Navigation">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -104,6 +112,13 @@
                     <li><a href="#portofolio" class="mobile-nav-item" id="m-link-portofolio">Portofolio</a></li>
                     <li><a href="#kontak" class="mobile-nav-item" id="m-link-kontak">Kontak</a></li>
                 </ul>
+                <a href="dokumen/CV-Ahmad-Aditya-Nugraha.pdf" download class="mobile-nav-item mobile-nav-cv">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Unduh CV <span>PDF, 2 halaman</span>
+                </a>
+                <div class="mobile-nav-social">
+                    <a href="https://github.com/ahmadaditya1" target="_blank" rel="noopener noreferrer" class="mobile-nav-item"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/aditya-nugraha-944099326/" target="_blank" rel="noopener noreferrer" class="mobile-nav-item"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+                </div>
             </div>
         </div>
     </header>

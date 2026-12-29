@@ -155,6 +155,107 @@
     transition: all 0.2s ease;
 }
 
+/* kelas ganda supaya warnanya menang dari tema gelap dan terang */
+#mobile-menu-box .mobile-nav-item.mobile-nav-cv.mobile-nav-cv {
+    gap: 10px;
+    margin-top: 12px;
+    background-color: #f5edd8;
+    color: #10233f;
+    font-weight: 700;
+}
+
+#mobile-menu-box .mobile-nav-item.mobile-nav-cv.mobile-nav-cv:hover {
+    background-color: #ecdfbd;
+    color: #10233f;
+}
+
+.mobile-nav-cv span {
+    margin-left: auto;
+    color: #4a5a72;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mobile-nav-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.mobile-nav-social .mobile-nav-item {
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(128, 145, 170, 0.45);
+}
+
+/* dropdown tombol Hubungi (desktop) */
+.cta-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 210px;
+    padding: 8px;
+    border: 1px solid rgba(16, 35, 63, 0.08);
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 16px 36px rgba(10, 24, 48, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.cta-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.cta-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    color: #10233f;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.cta-menu a:hover,
+.cta-menu a:focus-visible {
+    background-color: #f5edd8;
+}
+
+.cta-menu i {
+    width: 16px;
+    text-align: center;
+}
+
+.cta-menu span {
+    margin-left: auto;
+    color: #4a5a72;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#nav-cta i {
+    transition: transform 0.18s ease;
+}
+
+#nav-cta[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cta-menu,
+    #nav-cta i {
+        transition: none;
+    }
+}
+
 /* --- Theme Dark (Hero / Beranda - Menyatu tanpa border/box/pill) --- */
 #primary-nav.nav-dark {
     background-color: transparent;
