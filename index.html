@@ -76,8 +76,8 @@
                 <ul class="flex items-center gap-1 sm:gap-2">
                     <li><a href="#beranda" class="nav-pill active" id="link-beranda">Beranda</a></li>
                     <li><a href="#tentang" class="nav-pill" id="link-tentang">Tentang</a></li>
-                    <li><a href="#pengalaman" class="nav-pill" id="link-pengalaman">Pengalaman</a></li>
                     <li><a href="#portofolio" class="nav-pill" id="link-portofolio">Portofolio</a></li>
+                    <li><a href="#pengalaman" class="nav-pill" id="link-pengalaman">Pengalaman</a></li>
                     <li><a href="#kontak" class="nav-pill" id="link-kontak">Kontak</a></li>
                 </ul>
             </nav>
@@ -108,8 +108,8 @@
                 <ul class="flex flex-col gap-2">
                     <li><a href="#beranda" class="mobile-nav-item active" id="m-link-beranda">Beranda</a></li>
                     <li><a href="#tentang" class="mobile-nav-item" id="m-link-tentang">Tentang</a></li>
-                    <li><a href="#pengalaman" class="mobile-nav-item" id="m-link-pengalaman">Pengalaman</a></li>
                     <li><a href="#portofolio" class="mobile-nav-item" id="m-link-portofolio">Portofolio</a></li>
+                    <li><a href="#pengalaman" class="mobile-nav-item" id="m-link-pengalaman">Pengalaman</a></li>
                     <li><a href="#kontak" class="mobile-nav-item" id="m-link-kontak">Kontak</a></li>
                 </ul>
                 <a href="dokumen/CV-Ahmad-Aditya-Nugraha.pdf" download class="mobile-nav-item mobile-nav-cv">
@@ -150,7 +150,7 @@
         </section>
 
         <!-- tentang saya -->
-        <section id="tentang" class="py-24 max-md:py-16">
+        <section id="tentang" class="pt-24 max-md:pt-16">
             <div class="w-full max-w-[1440px] mx-auto px-6">
                 <div class="mb-12 fade-in-up">
                     <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-2">Tentang Saya</h2>
@@ -200,7 +200,7 @@
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Tahun Pengalaman</span>
                         </div>
                         <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
-                            <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="12" data-suffix="+">0</span>
+                            <span class="block font-display text-[42px] font-normal text-ink leading-none mb-1 transition-all duration-200 group-hover:text-canvas" data-count="11" data-suffix="">0</span>
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Proyek Selesai</span>
                         </div>
                         <div class="bg-soft-cloud rounded-2xl py-6 px-[18px] text-center transition-all duration-200 hover:bg-ink group">
@@ -212,6 +212,184 @@
                             <span class="text-xs font-medium text-mute uppercase tracking-[0.5px] transition-all duration-200 group-hover:text-canvas">Semangat</span>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- proyek software -->
+        <section id="portofolio" class="py-24 max-md:py-16">
+            <div class="w-full max-w-[1440px] mx-auto px-6">
+                <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-8">Proyek Software</h2>
+                <div class="project-folders">
+                    <!-- Porta Pic -->
+                    <article class="project-folder" style="--folder:#fce2a6">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#fce2a6" data-project="portapic" aria-label="Lihat proyek Porta Pic">
+                                <img src="img/proyek/portapic/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Landing page jasa photobooth</span>
+                            <h3 class="font-display">Porta Pic</h3>
+                            <p>Landing page jasa photobooth dengan katalog paket, galeri foto, kalkulator bagi hasil untuk calon mitra, dan pemesanan langsung lewat WhatsApp.</p>
+                            <button type="button" class="project-folder__open" data-project="portapic">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <!-- isi lengkap di tampilan proyek -->
+                        <template data-title="Porta Pic: Landing Page Jasa Photobooth">
+                            <p class="project-view__meta">Web Developer · Proyek tim · Okt 2026 – sekarang</p>
+                            <p class="project-view__tech">HTML, CSS, JavaScript, Git, Vercel, Google Analytics 4</p>
+                            <a class="project-view__link" href="https://www.portapic.id" target="_blank" rel="noopener">portapic.id <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan landing page responsif dengan HTML, CSS, dan JavaScript murni tanpa framework, mencakup katalog paket B2C/B2B, galeri foto, dan kalkulator estimasi bagi hasil untuk calon mitra.</li>
+                                <li>Membangun alur booking melalui deep link WhatsApp yang otomatis menyertakan detail paket pilihan pengunjung, sehingga pemesanan dapat dilakukan tanpa backend.</li>
+                                <li>Membuat komponen interaktif seperti papan foto dengan animasi tempel dan diagram alur kerja sama berbasis scroll, dengan dukungan <code>prefers-reduced-motion</code> untuk aksesibilitas.</li>
+                                <li>Menerapkan technical SEO (structured data JSON-LD, canonical URL, sitemap, Open Graph) serta event tracking GA4 untuk mengukur klik WhatsApp, penggunaan kalkulator, dan interaksi FAQ.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- Lungsurin -->
+                    <article class="project-folder" style="--folder:#f9d9c6">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#f9d9c6" data-project="lungsurin" aria-label="Lihat proyek Lungsurin">
+                                <img src="img/proyek/lungsurin/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Marketplace barang preloved</span>
+                            <h3 class="font-display">Lungsurin</h3>
+                            <p>Tempat jual beli barang bekas layak pakai untuk mahasiswa UNS, dengan chat, tawar harga, dan transaksi COD di area kampus.</p>
+                            <button type="button" class="project-folder__open" data-project="lungsurin">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="Lungsurin: Marketplace Barang Preloved Mahasiswa UNS">
+                            <p class="project-view__meta">Full-Stack Developer · Proyek tim · Okt–Des 2026</p>
+                            <p class="project-view__tech">Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Cloudflare R2, Cloudflare Workers, Vitest, Playwright, Git</p>
+                            <a class="project-view__link" href="https://lungsurin.store" target="_blank" rel="noopener">lungsurin.store <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
+                            <p class="project-view__desc">Marketplace untuk jual beli barang bekas layak pakai di lingkungan Universitas Sebelas Maret. Proyek ini dikerjakan secara tim dengan lingkup terbatas pada pembuatan platform. Transaksi berlangsung langsung antara penjual dan pembeli lewat COD.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan alur jual beli dari antarmuka sampai API, mencakup form jual barang, detail produk, wishlist, pesanan COD, ulasan penjual, dan dashboard admin untuk moderasi barang, pengguna, dan laporan.</li>
+                                <li>Membangun chat realtime dengan Supabase Realtime yang dilengkapi fitur tawar harga, serta notifikasi untuk pesan, tawaran, dan penurunan harga barang di wishlist.</li>
+                                <li>Menerapkan akses bertingkat untuk tamu, akun biasa, dan akun UNS. Hanya pemilik email UNS terverifikasi yang dapat menjual, dan aturan ini dijaga dengan Row Level Security di database.</li>
+                                <li>Memperkuat keamanan berdasarkan hasil audit, antara lain menutup akses publik ke data pribadi pengguna, mengunci perubahan status pesanan di database, dan memasang rate limit pada API.</li>
+                                <li>Mengoptimalkan performa lewat cache endpoint publik, index query katalog, lazy loading, dan pengecilan foto di browser sebelum diunggah ke Cloudflare R2.</li>
+                                <li>Menulis unit, integration, dan end-to-end test dengan Vitest dan Playwright, serta menyiapkan konfigurasi deployment ke Cloudflare Workers.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- TiketHub -->
+                    <article class="project-folder" style="--folder:#dcebf5">
+                        <span class="project-folder__tab project-kind">Situs Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#dcebf5" data-project="tikethub" aria-label="Lihat proyek TiketHub">
+                                <img src="img/proyek/tikethub/01-beranda.webp" width="1100" height="789" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Perancangan ulang UI/UX</span>
+                            <h3 class="font-display">TiketHub</h3>
+                            <p>Perancangan ulang situs tiket acara, dari pencarian event dan detail acara sampai pemilihan tiket, pembayaran QRIS, dan e-ticket.</p>
+                            <button type="button" class="project-folder__open" data-project="tikethub">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="TiketHub: Platform Penjualan Tiket dan Manajemen Event">
+                            <p class="project-view__meta">Front-End Developer (Implementasi UI/UX) · Agu–Sep 2026</p>
+                            <p class="project-view__tech">Figma, Laravel 12 (Blade), Bootstrap 5, CSS, JavaScript/jQuery, Swiper</p>
+                            <p class="project-view__desc">TiketHub adalah platform tiket yang mempertemukan pembeli dengan penyelenggara event. Dalam proyek tim ini, saya berfokus menerapkan desain ulang antarmuka dari Figma ke halaman publik, autentikasi, dan dasbor admin.</p>
+                            <ul class="project-view__points">
+                                <li>Menerjemahkan desain Figma menjadi antarmuka web pada beranda, pencarian event, detail event, biaya, tentang kami, hubungi kami, serta halaman masuk dan daftar.</li>
+                                <li>Menerapkan warna, tombol, kartu, navigasi, dan footer yang seragam melalui variabel CSS agar tampilan antarhalaman konsisten.</li>
+                                <li>Merancang ulang alur pencarian event dengan 8 kategori, filter lokasi dan tanggal, pengurutan, serta tampilan khusus saat hasil tidak ditemukan.</li>
+                                <li>Menata ulang halaman detail event menjadi dua kolom dengan ringkasan pembelian yang tetap terlihat saat digulir, navigasi tab, FAQ, dan tombol berbagi.</li>
+                                <li>Membuat simulasi pendapatan interaktif pada halaman biaya dan menyederhanakan formulir pendaftaran menjadi tiga isian utama: nama, email atau nomor telepon, dan kata sandi.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- SCVI Analyzer -->
+                    <article class="project-folder" style="--folder:#e1e8f7">
+                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
+                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#e1e8f7" data-project="scvi-analyzer" aria-label="Lihat proyek SCVI Analyzer">
+                                <img src="img/proyek/scvi-analyzer/05-ringkasan-hasil.webp" width="1100" height="791" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Analisis data hidrologi</span>
+                            <h3 class="font-display">SCVI Analyzer</h3>
+                            <p>Alat analisis kerentanan iklim mata air. Data hidrologi dan curah hujan diolah menjadi indeks SCVI, uji tren Mann-Kendall, dan tabel hasil yang bisa diunduh ke Excel.</p>
+                            <button type="button" class="project-folder__open" data-project="scvi-analyzer">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="SCVI Analyzer: Aplikasi Web Analisis Kerentanan Iklim Mata Air">
+                            <p class="project-view__meta">Web Developer · Proyek disertasi S3 Teknik Sipil · Agu 2026 – sekarang</p>
+                            <p class="project-view__tech">JavaScript (ES Modules), Vite, Chart.js, SheetJS, HTML, CSS, Git, Vercel</p>
+                            <p class="project-view__desc">Aplikasi web untuk mendukung disertasi mahasiswa S3 Teknik Sipil, digunakan untuk menghitung dan memvisualisasikan Spring Climate Vulnerability Index (SCVI), yaitu indeks kerentanan mata air terhadap perubahan iklim, dari data debit, curah hujan, dan suhu.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan aplikasi dari versi awal berbasis JavaScript murni dan memigrasikannya ke Vite dengan arsitektur ES Modules, sehingga modul perhitungan, grafik, impor data, dan ekspor terpisah dan lebih mudah dirawat.</li>
+                                <li>Mengembangkan dan memperbaiki modul perhitungan hidrologi di sisi klien, termasuk koreksi rumus SPI-6 dan arah komponen Exposure, tiga pilihan metode SCVI, uji robustness, serta laporan kualitas data.</li>
+                                <li>Merancang ulang antarmuka menjadi alur tiga langkah (konfigurasi, unggah data, hasil) dengan grafik interaktif, riwayat analisis, tema terang/gelap, empat bahasa, serta ekspor Excel, CSV, dan JSON.</li>
+                                <li>Menjaga kerahasiaan data penelitian dengan memproses file langsung di browser tanpa mengunggahnya ke server, serta membuat pengujian otomatis untuk memeriksa hasil perhitungan dan mencegah kebocoran data.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- Procket -->
+                    <article class="project-folder" style="--folder:#dcebe5">
+                        <span class="project-folder__tab project-kind">Aplikasi Mobile</span>
+                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#dcebe5" data-project="procket" aria-label="Lihat proyek Procket">
+                                <img src="img/proyek/procket/01-pembuka.webp" width="480" height="1070" alt="" loading="lazy">
+                                <img src="img/proyek/procket/03-beranda.webp" width="480" height="1070" alt="" loading="lazy">
+                                <img src="img/proyek/procket/08-target.webp" width="480" height="1070" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Desain UI/UX</span>
+                            <h3 class="font-display">Procket</h3>
+                            <p>Rancangan aplikasi untuk mencatat saham, emas, dan crypto di satu tempat, sekaligus memantau target keuangan.</p>
+                            <button type="button" class="project-folder__open" data-project="procket">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="Procket: Perancangan UI/UX Aplikasi Pencatat Aset dan Target Keuangan">
+                            <p class="project-view__meta">UI/UX Designer · Proyek tim (5 orang), Mata Kuliah Interaksi Manusia dan Komputer</p>
+                            <p class="project-view__tech">Figma, User-Centered Design, Persona &amp; Skenario, User Flow, Design System, Usability Testing Plan</p>
+                            <ul class="project-view__points">
+                                <li>Merancang antarmuka aplikasi mobile untuk mencatat saham, emas, dan crypto serta memantau target keuangan dengan pendekatan user-centered design, dari analisis kebutuhan pengguna hingga desain high-fidelity di Figma.</li>
+                                <li>Menerapkan prinsip interaksi seperti feedback (notifikasi “Aset tersimpan” dan progres target yang diperbarui), visibility of system status (total aset dan persentase target di Beranda), serta kontrol privasi (sembunyikan saldo dan kunci aplikasi).</li>
+                                <li>Menyusun rencana usability testing berbasis tugas dengan 4 skenario serta metrik completion rate, waktu pengerjaan, jumlah kesalahan, dan skala kemudahan 1–5.</li>
+                            </ul>
+                        </template>
+                    </article>
+
+                    <!-- Bahan Ajar -->
+                    <article class="project-folder" style="--folder:#d9f0e3">
+                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
+                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#d9f0e3" data-project="bahan-ajar" aria-label="Lihat proyek Bahan Ajar">
+                                <img src="img/proyek/bahan-ajar/01-pembuka.webp" width="480" height="1116" alt="" loading="lazy">
+                                <img src="img/proyek/bahan-ajar/03-peta-petualangan.webp" width="480" height="1116" alt="" loading="lazy">
+                                <img src="img/proyek/bahan-ajar/guru-03-miskonsepsi.webp" width="480" height="1116" alt="" loading="lazy">
+                        </button>
+                        <div class="project-folder__front">
+                            <span class="project-note">Jelajah Dapur Daun</span>
+                            <h3 class="font-display">Bahan Ajar</h3>
+                            <p>Media belajar fotosintesis untuk IPA kelas IV. Siswa belajar lewat simulasi dan latihan, sementara guru memantau rekap, miskonsepsi, dan bank soal.</p>
+                            <button type="button" class="project-folder__open" data-project="bahan-ajar">
+                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <template data-title="Jelajah Dapur Daun: Media Pembelajaran Interaktif Fotosintesis untuk Kelas IV SD">
+                            <p class="project-view__meta">Full-Stack Web Developer · Okt–Nov 2026</p>
+                            <p class="project-view__tech">Next.js 16, TypeScript, Tailwind CSS, Prisma, Supabase PostgreSQL, Vercel</p>
+                            <a class="project-view__link" href="https://github.com/ahmadaditya1/bahanajar" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            <p class="project-view__desc">Website ini dikembangkan untuk penugasan mahasiswa S1 Pendidikan Guru Sekolah Dasar (PGSD) sebagai media pembelajaran fotosintesis bagi siswa kelas IV SD.</p>
+                            <ul class="project-view__points">
+                                <li>Mengembangkan aplikasi web full-stack dengan modul interaktif bertema Koki Daun, aktivitas seret dan lepas, serta beranda yang menampilkan progres belajar siswa.</li>
+                                <li>Membangun alur latihan dan evaluasi dengan pengacakan soal, penilaian otomatis, dan umpan balik setelah kuis selesai.</li>
+                                <li>Mengembangkan dasbor guru untuk mengelola data siswa, bank soal, dan sesi kelas, serta meninjau hasil evaluasi dan miskonsepsi siswa dengan opsi ekspor rekap CSV.</li>
+                                <li>Menerapkan alur masuk siswa berbasis PIN dan menambahkan animasi interaktif Koki Daun pada halaman masuk.</li>
+                            </ul>
+                        </template>
+                    </article>
                 </div>
             </div>
         </section>
@@ -472,186 +650,8 @@
             </div>
         </section>
 
-        <!-- proyek software -->
-        <section id="portofolio" class="pt-16 pb-12">
-            <div class="w-full max-w-[1440px] mx-auto px-6">
-                <h2 class="font-hero text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-tight text-ink mb-8">Proyek Software</h2>
-                <div class="project-folders">
-                    <!-- Porta Pic -->
-                    <article class="project-folder" style="--folder:#fce2a6">
-                        <span class="project-folder__tab project-kind">Situs Web</span>
-                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#fce2a6" data-project="portapic" aria-label="Lihat proyek Porta Pic">
-                                <img src="img/proyek/portapic/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Landing page jasa photobooth</span>
-                            <h3 class="font-display">Porta Pic</h3>
-                            <p>Landing page jasa photobooth dengan katalog paket, galeri foto, kalkulator bagi hasil untuk calon mitra, dan pemesanan langsung lewat WhatsApp.</p>
-                            <button type="button" class="project-folder__open" data-project="portapic">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <!-- isi lengkap di tampilan proyek -->
-                        <template data-title="Porta Pic: Landing Page Jasa Photobooth">
-                            <p class="project-view__meta">Web Developer · Proyek tim · Okt 2026 – sekarang</p>
-                            <p class="project-view__tech">HTML, CSS, JavaScript, Git, Vercel, Google Analytics 4</p>
-                            <a class="project-view__link" href="https://www.portapic.id" target="_blank" rel="noopener">portapic.id <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
-                            <ul class="project-view__points">
-                                <li>Mengembangkan landing page responsif dengan HTML, CSS, dan JavaScript murni tanpa framework, mencakup katalog paket B2C/B2B, galeri foto, dan kalkulator estimasi bagi hasil untuk calon mitra.</li>
-                                <li>Membangun alur booking melalui deep link WhatsApp yang otomatis menyertakan detail paket pilihan pengunjung, sehingga pemesanan dapat dilakukan tanpa backend.</li>
-                                <li>Membuat komponen interaktif seperti papan foto dengan animasi tempel dan diagram alur kerja sama berbasis scroll, dengan dukungan <code>prefers-reduced-motion</code> untuk aksesibilitas.</li>
-                                <li>Menerapkan technical SEO (structured data JSON-LD, canonical URL, sitemap, Open Graph) serta event tracking GA4 untuk mengukur klik WhatsApp, penggunaan kalkulator, dan interaksi FAQ.</li>
-                            </ul>
-                        </template>
-                    </article>
-
-                    <!-- Lungsurin -->
-                    <article class="project-folder" style="--folder:#f9d9c6">
-                        <span class="project-folder__tab project-kind">Situs Web</span>
-                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#f9d9c6" data-project="lungsurin" aria-label="Lihat proyek Lungsurin">
-                                <img src="img/proyek/lungsurin/01-beranda.webp" width="1100" height="791" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Marketplace barang preloved</span>
-                            <h3 class="font-display">Lungsurin</h3>
-                            <p>Tempat jual beli barang bekas layak pakai untuk mahasiswa UNS, dengan chat, tawar harga, dan transaksi COD di area kampus.</p>
-                            <button type="button" class="project-folder__open" data-project="lungsurin">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <template data-title="Lungsurin: Marketplace Barang Preloved Mahasiswa UNS">
-                            <p class="project-view__meta">Full-Stack Developer · Proyek tim · Okt–Des 2026</p>
-                            <p class="project-view__tech">Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Cloudflare R2, Cloudflare Workers, Vitest, Playwright, Git</p>
-                            <a class="project-view__link" href="https://lungsurin.store" target="_blank" rel="noopener">lungsurin.store <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>
-                            <p class="project-view__desc">Marketplace untuk jual beli barang bekas layak pakai di lingkungan Universitas Sebelas Maret. Proyek ini dikerjakan secara tim dengan lingkup terbatas pada pembuatan platform. Transaksi berlangsung langsung antara penjual dan pembeli lewat COD.</p>
-                            <ul class="project-view__points">
-                                <li>Mengembangkan alur jual beli dari antarmuka sampai API, mencakup form jual barang, detail produk, wishlist, pesanan COD, ulasan penjual, dan dashboard admin untuk moderasi barang, pengguna, dan laporan.</li>
-                                <li>Membangun chat realtime dengan Supabase Realtime yang dilengkapi fitur tawar harga, serta notifikasi untuk pesan, tawaran, dan penurunan harga barang di wishlist.</li>
-                                <li>Menerapkan akses bertingkat untuk tamu, akun biasa, dan akun UNS. Hanya pemilik email UNS terverifikasi yang dapat menjual, dan aturan ini dijaga dengan Row Level Security di database.</li>
-                                <li>Memperkuat keamanan berdasarkan hasil audit, antara lain menutup akses publik ke data pribadi pengguna, mengunci perubahan status pesanan di database, dan memasang rate limit pada API.</li>
-                                <li>Mengoptimalkan performa lewat cache endpoint publik, index query katalog, lazy loading, dan pengecilan foto di browser sebelum diunggah ke Cloudflare R2.</li>
-                                <li>Menulis unit, integration, dan end-to-end test dengan Vitest dan Playwright, serta menyiapkan konfigurasi deployment ke Cloudflare Workers.</li>
-                            </ul>
-                        </template>
-                    </article>
-
-                    <!-- TiketHub -->
-                    <article class="project-folder" style="--folder:#dcebf5">
-                        <span class="project-folder__tab project-kind">Situs Web</span>
-                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#dcebf5" data-project="tikethub" aria-label="Lihat proyek TiketHub">
-                                <img src="img/proyek/tikethub/01-beranda.webp" width="1100" height="789" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Perancangan ulang UI/UX</span>
-                            <h3 class="font-display">TiketHub</h3>
-                            <p>Perancangan ulang situs tiket acara, dari pencarian event dan detail acara sampai pemilihan tiket, pembayaran QRIS, dan e-ticket.</p>
-                            <button type="button" class="project-folder__open" data-project="tikethub">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <template data-title="TiketHub: Platform Penjualan Tiket dan Manajemen Event">
-                            <p class="project-view__meta">Front-End Developer (Implementasi UI/UX) · Agu–Sep 2026</p>
-                            <p class="project-view__tech">Figma, Laravel 12 (Blade), Bootstrap 5, CSS, JavaScript/jQuery, Swiper</p>
-                            <p class="project-view__desc">TiketHub adalah platform tiket yang mempertemukan pembeli dengan penyelenggara event. Dalam proyek tim ini, saya berfokus menerapkan desain ulang antarmuka dari Figma ke halaman publik, autentikasi, dan dasbor admin.</p>
-                            <ul class="project-view__points">
-                                <li>Menerjemahkan desain Figma menjadi antarmuka web pada beranda, pencarian event, detail event, biaya, tentang kami, hubungi kami, serta halaman masuk dan daftar.</li>
-                                <li>Menerapkan warna, tombol, kartu, navigasi, dan footer yang seragam melalui variabel CSS agar tampilan antarhalaman konsisten.</li>
-                                <li>Merancang ulang alur pencarian event dengan 8 kategori, filter lokasi dan tanggal, pengurutan, serta tampilan khusus saat hasil tidak ditemukan.</li>
-                                <li>Menata ulang halaman detail event menjadi dua kolom dengan ringkasan pembelian yang tetap terlihat saat digulir, navigasi tab, FAQ, dan tombol berbagi.</li>
-                                <li>Membuat simulasi pendapatan interaktif pada halaman biaya dan menyederhanakan formulir pendaftaran menjadi tiga isian utama: nama, email atau nomor telepon, dan kata sandi.</li>
-                            </ul>
-                        </template>
-                    </article>
-
-                    <!-- SCVI Analyzer -->
-                    <article class="project-folder" style="--folder:#e1e8f7">
-                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
-                        <button type="button" class="project-cover project-cover--desktop" style="background-color:#e1e8f7" data-project="scvi-analyzer" aria-label="Lihat proyek SCVI Analyzer">
-                                <img src="img/proyek/scvi-analyzer/05-ringkasan-hasil.webp" width="1100" height="791" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Analisis data hidrologi</span>
-                            <h3 class="font-display">SCVI Analyzer</h3>
-                            <p>Alat analisis kerentanan iklim mata air. Data hidrologi dan curah hujan diolah menjadi indeks SCVI, uji tren Mann-Kendall, dan tabel hasil yang bisa diunduh ke Excel.</p>
-                            <button type="button" class="project-folder__open" data-project="scvi-analyzer">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <template data-title="SCVI Analyzer: Aplikasi Web Analisis Kerentanan Iklim Mata Air">
-                            <p class="project-view__meta">Web Developer · Proyek disertasi S3 Teknik Sipil · Agu 2026 – sekarang</p>
-                            <p class="project-view__tech">JavaScript (ES Modules), Vite, Chart.js, SheetJS, HTML, CSS, Git, Vercel</p>
-                            <p class="project-view__desc">Aplikasi web untuk mendukung disertasi mahasiswa S3 Teknik Sipil, digunakan untuk menghitung dan memvisualisasikan Spring Climate Vulnerability Index (SCVI), yaitu indeks kerentanan mata air terhadap perubahan iklim, dari data debit, curah hujan, dan suhu.</p>
-                            <ul class="project-view__points">
-                                <li>Mengembangkan aplikasi dari versi awal berbasis JavaScript murni dan memigrasikannya ke Vite dengan arsitektur ES Modules, sehingga modul perhitungan, grafik, impor data, dan ekspor terpisah dan lebih mudah dirawat.</li>
-                                <li>Mengembangkan dan memperbaiki modul perhitungan hidrologi di sisi klien, termasuk koreksi rumus SPI-6 dan arah komponen Exposure, tiga pilihan metode SCVI, uji robustness, serta laporan kualitas data.</li>
-                                <li>Merancang ulang antarmuka menjadi alur tiga langkah (konfigurasi, unggah data, hasil) dengan grafik interaktif, riwayat analisis, tema terang/gelap, empat bahasa, serta ekspor Excel, CSV, dan JSON.</li>
-                                <li>Menjaga kerahasiaan data penelitian dengan memproses file langsung di browser tanpa mengunggahnya ke server, serta membuat pengujian otomatis untuk memeriksa hasil perhitungan dan mencegah kebocoran data.</li>
-                            </ul>
-                        </template>
-                    </article>
-
-                    <!-- Procket -->
-                    <article class="project-folder" style="--folder:#dcebe5">
-                        <span class="project-folder__tab project-kind">Aplikasi Mobile</span>
-                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#dcebe5" data-project="procket" aria-label="Lihat proyek Procket">
-                                <img src="img/proyek/procket/01-pembuka.webp" width="480" height="1070" alt="" loading="lazy">
-                                <img src="img/proyek/procket/03-beranda.webp" width="480" height="1070" alt="" loading="lazy">
-                                <img src="img/proyek/procket/08-target.webp" width="480" height="1070" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Desain UI/UX</span>
-                            <h3 class="font-display">Procket</h3>
-                            <p>Rancangan aplikasi untuk mencatat saham, emas, dan crypto di satu tempat, sekaligus memantau target keuangan.</p>
-                            <button type="button" class="project-folder__open" data-project="procket">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <template data-title="Procket: Perancangan UI/UX Aplikasi Pencatat Aset dan Target Keuangan">
-                            <p class="project-view__meta">UI/UX Designer · Proyek tim (5 orang), Mata Kuliah Interaksi Manusia dan Komputer</p>
-                            <p class="project-view__tech">Figma, User-Centered Design, Persona &amp; Skenario, User Flow, Design System, Usability Testing Plan</p>
-                            <ul class="project-view__points">
-                                <li>Merancang antarmuka aplikasi mobile untuk mencatat saham, emas, dan crypto serta memantau target keuangan dengan pendekatan user-centered design, dari analisis kebutuhan pengguna hingga desain high-fidelity di Figma.</li>
-                                <li>Menerapkan prinsip interaksi seperti feedback (notifikasi “Aset tersimpan” dan progres target yang diperbarui), visibility of system status (total aset dan persentase target di Beranda), serta kontrol privasi (sembunyikan saldo dan kunci aplikasi).</li>
-                                <li>Menyusun rencana usability testing berbasis tugas dengan 4 skenario serta metrik completion rate, waktu pengerjaan, jumlah kesalahan, dan skala kemudahan 1–5.</li>
-                            </ul>
-                        </template>
-                    </article>
-
-                    <!-- Bahan Ajar -->
-                    <article class="project-folder" style="--folder:#d9f0e3">
-                        <span class="project-folder__tab project-kind">Aplikasi Web</span>
-                        <button type="button" class="project-cover project-cover--mobile" style="background-color:#d9f0e3" data-project="bahan-ajar" aria-label="Lihat proyek Bahan Ajar">
-                                <img src="img/proyek/bahan-ajar/01-pembuka.webp" width="480" height="1116" alt="" loading="lazy">
-                                <img src="img/proyek/bahan-ajar/03-peta-petualangan.webp" width="480" height="1116" alt="" loading="lazy">
-                                <img src="img/proyek/bahan-ajar/guru-03-miskonsepsi.webp" width="480" height="1116" alt="" loading="lazy">
-                        </button>
-                        <div class="project-folder__front">
-                            <span class="project-note">Jelajah Dapur Daun</span>
-                            <h3 class="font-display">Bahan Ajar</h3>
-                            <p>Media belajar fotosintesis untuk IPA kelas IV. Siswa belajar lewat simulasi dan latihan, sementara guru memantau rekap, miskonsepsi, dan bank soal.</p>
-                            <button type="button" class="project-folder__open" data-project="bahan-ajar">
-                                Lihat proyek <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <template data-title="Jelajah Dapur Daun: Media Pembelajaran Interaktif Fotosintesis untuk Kelas IV SD">
-                            <p class="project-view__meta">Full-Stack Web Developer · Okt–Nov 2026</p>
-                            <p class="project-view__tech">Next.js 16, TypeScript, Tailwind CSS, Prisma, Supabase PostgreSQL, Vercel</p>
-                            <a class="project-view__link" href="https://github.com/ahmadaditya1/bahanajar" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                            <p class="project-view__desc">Website ini dikembangkan untuk penugasan mahasiswa S1 Pendidikan Guru Sekolah Dasar (PGSD) sebagai media pembelajaran fotosintesis bagi siswa kelas IV SD.</p>
-                            <ul class="project-view__points">
-                                <li>Mengembangkan aplikasi web full-stack dengan modul interaktif bertema Koki Daun, aktivitas seret dan lepas, serta beranda yang menampilkan progres belajar siswa.</li>
-                                <li>Membangun alur latihan dan evaluasi dengan pengacakan soal, penilaian otomatis, dan umpan balik setelah kuis selesai.</li>
-                                <li>Mengembangkan dasbor guru untuk mengelola data siswa, bank soal, dan sesi kelas, serta meninjau hasil evaluasi dan miskonsepsi siswa dengan opsi ekspor rekap CSV.</li>
-                                <li>Menerapkan alur masuk siswa berbasis PIN dan menambahkan animasi interaktif Koki Daun pada halaman masuk.</li>
-                            </ul>
-                        </template>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- karya kreatif -->
-        <section id="karya-kreatif" data-nav="portofolio" class="pt-12 pb-24">
+        <section id="karya-kreatif" data-nav="portofolio" class="pt-24 max-md:pt-16 pb-24">
             <div class="w-full max-w-[1440px] mx-auto px-6 mb-8">
                 <div class="flex justify-between items-end gap-4 flex-wrap">
                     <div>
