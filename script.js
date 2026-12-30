@@ -256,7 +256,7 @@ $(document).ready(function () {
             ['02-layanan', 'Layanan', 1100, 791],
             ['03-paket-sewa', 'Paket sewa', 1100, 791],
             ['04-kalkulator-mitra', 'Kalkulator mitra', 1100, 791],
-            ['05-kenapa-porta-pic', 'Kenapa Porta Pic', 1100, 791],
+            ['05-kenapa-porta-pic', 'Kenapa PortaPic', 1100, 791],
             ['06-alur-kerja-sama', 'Alur kerja sama', 1100, 791],
             ['07-galeri', 'Galeri', 1100, 791],
             ['08-faq', 'FAQ', 1100, 791],
